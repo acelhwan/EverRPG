@@ -16,6 +16,10 @@ namespace EverRPG.Core
         [Header("Death/Revive")]
         [SerializeField] private DeathReviveManager _deathReviveManager;
 
+        [Header("Auto Save")]
+        /// <summary> 자동 세이브 매니저 참조 </summary>
+        [SerializeField] private AutoSaveManager _autoSaveManager;
+
         [Header("Settings")]
         [SerializeField] private int _inventoryMaxSlots = 50;
 
@@ -28,6 +32,10 @@ namespace EverRPG.Core
         {
             RegisterServices();
             InitializePlayer();
+
+            // 저장된 데이터가 있으면 자동 로드
+            if (_autoSaveManager != null)
+                _autoSaveManager.LoadGame();
         }
 
         // 모든 서비스(인벤토리/보상/퀘스트/세이브)를 ServiceLocator에 등록
