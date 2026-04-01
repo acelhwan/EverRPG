@@ -1,11 +1,12 @@
 using UnityEngine;
-using AcelRPG.Core;
-using AcelRPG.Data;
-using AcelRPG.Services;
-using AcelRPG.Inventory;
-using AcelRPG.Quest;
+using EverRPG.Core;
+using EverRPG.Data;
+using EverRPG.Services;
+using EverRPG.Inventory;
+using EverRPG.Quest;
+using EverRPG.UI.HUD;
 
-namespace AcelRPG.Monster
+namespace EverRPG.Monster
 {
     /// <summary> 몬스터 스포너. 지정된 몬스터를 최대 수량까지 스폰하고, 사망 시 리스폰 타이머 관리. </summary>
     public class MonsterSpawner : MonoBehaviour
@@ -72,6 +73,10 @@ namespace AcelRPG.Monster
                     SpawnDropItem(monster.transform.position, item);
                 }
             }
+
+            // 에플 획득 팝업
+            if (result.Eple > 0)
+                DamagePopup.CreateEple(monster.transform.position, result.Eple);
 
             // 퀘스트 킬 목표 보고
             if (_questTracker != null)

@@ -1,6 +1,7 @@
 using UnityEngine;
+using EverRPG.UI.HUD;
 
-namespace AcelRPG.Character
+namespace EverRPG.Character
 {
     /// <summary> 데미지 수신 컴포넌트. 캐릭터/몬스터 공용. 방어력 적용 후 스탯에 데미지 전달. </summary>
     public class DamageReceiver : MonoBehaviour
@@ -21,6 +22,10 @@ namespace AcelRPG.Character
             int actualDamage = Mathf.Max(1, damage - Stats.Def);
             Stats.TakeDamage(actualDamage);
             OnDamageReceived?.Invoke(actualDamage);
+
+            // 데미지 팝업 표시
+            DamagePopup.Create(transform.position, actualDamage);
+
             if (Stats.IsDead)
                 OnDeath?.Invoke();
         }

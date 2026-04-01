@@ -1,9 +1,9 @@
 using UnityEngine;
-using AcelRPG.Character;
-using AcelRPG.Data;
-using AcelRPG.Services;
+using EverRPG.Character;
+using EverRPG.Data;
+using EverRPG.Services;
 
-namespace AcelRPG.Core
+namespace EverRPG.Core
 {
     /// <summary> 게임 매니저. 서비스 등록, 플레이어 초기화를 담당하는 최상위 관리자. </summary>
     public class GameManager : MonoBehaviour
@@ -12,6 +12,9 @@ namespace AcelRPG.Core
         [SerializeField] private ClassData _selectedClass;
         [SerializeField] private PlayerController _playerController;
         [SerializeField] private PlayerCombat _playerCombat;
+
+        [Header("Death/Revive")]
+        [SerializeField] private DeathReviveManager _deathReviveManager;
 
         [Header("Settings")]
         [SerializeField] private int _inventoryMaxSlots = 50;
@@ -61,6 +64,10 @@ namespace AcelRPG.Core
             {
                 Debug.Log($"레벨 업! Lv.{newLevel}");
             };
+
+            // 사망/부활 시스템 초기화
+            if (_deathReviveManager != null)
+                _deathReviveManager.Initialize(_playerStats);
         }
 
         public CharacterStats PlayerStats => _playerStats;
