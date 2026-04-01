@@ -7,18 +7,21 @@ namespace AcelRPG.Save
     public class SaveData
     {
         public string classId;
+        /// <summary> 캐릭터 이름 </summary>
         public string characterName;
         public int level;
         public int exp;
         public int gold;
+        /// <summary> 보유 에플 (화폐) </summary>
         public int eple;
         public int currentHp;
         public int currentMp;
+        /// <summary> 마지막으로 있었던 맵 ID </summary>
         public string lastMapId;
         public float[] position;
 
         public List<SavedItem> inventoryItems;
-        /// <summary> 장착 장비 목록. 슬롯 이름 + 아이템 ID. </summary>
+        /// <summary> 장착 장비 목록 (Dictionary 대신 List로 직렬화). </summary>
         public List<SavedEquipment> equippedItems;
         public List<string> completedQuests;
         public List<SavedQuestProgress> activeQuests;

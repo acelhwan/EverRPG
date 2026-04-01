@@ -18,6 +18,7 @@ namespace AcelRPG.Monster
         private CharacterStats _stats;
         private Transform _player;
         private Vector3 _spawnPosition;
+        // 몬스터용 임시 ClassData SO (메모리 누수 방지를 위해 OnDestroy에서 해제)
         private ClassData _classProxy;
         private float _attackTimer;
         private float _patrolTimer;
@@ -172,6 +173,7 @@ namespace AcelRPG.Monster
             _patrolTarget = _spawnPosition + new Vector3(random.x, 0, random.y);
         }
 
+        // ClassData SO 메모리 누수 방지
         private void OnDestroy()
         {
             if (_classProxy != null)

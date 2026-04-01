@@ -33,7 +33,7 @@ namespace AcelRPG.Inventory
                 Pickup();
         }
 
-        /// <summary> 아이템 획득 실행. 인벤토리에 추가 성공 시 오브젝트 파괴. </summary>
+        /// <summary> 아이템 획득 실행. ItemInstance를 생성하여 인벤토리에 추가, 성공 시 오브젝트 파괴. </summary>
         public void Pickup()
         {
             var inventory = ServiceLocator.Get<IInventoryService>();

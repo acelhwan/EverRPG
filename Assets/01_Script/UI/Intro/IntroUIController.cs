@@ -41,12 +41,14 @@ namespace AcelRPG.UI.Intro
                 OnLoginSuccess(_authManager.UserId);
         }
 
+        /// <summary> 게스트 로그인 버튼 핸들러. AuthManager를 통해 게스트 로그인 후 로그인 성공 처리. </summary>
         private void OnGuestLogin()
         {
             _authManager.GuestLogin();
             OnLoginSuccess(_authManager.UserId);
         }
 
+        /// <summary> 로그인 성공 처리. 기존 캐릭터 유무에 따라 선택 화면 또는 생성 화면으로 전환. </summary>
         private void OnLoginSuccess(string userId)
         {
             _loginPanel.style.display = DisplayStyle.None;
@@ -66,6 +68,7 @@ namespace AcelRPG.UI.Intro
             }
         }
 
+        /// <summary> 캐릭터 생성 패널 표시. 직업 선택 버튼을 동적으로 생성하여 표시. </summary>
         private void ShowCreatePanel()
         {
             _createPanel.style.display = DisplayStyle.Flex;
@@ -95,6 +98,7 @@ namespace AcelRPG.UI.Intro
             }
         }
 
+        /// <summary> 직업 선택. 선택된 직업을 저장하고 버튼 선택 상태를 갱신. </summary>
         private void SelectClass(ClassData classData, VisualElement container)
         {
             _selectedClass = classData;
@@ -104,6 +108,7 @@ namespace AcelRPG.UI.Intro
             }
         }
 
+        /// <summary> 캐릭터 생성 버튼 핸들러. 이름과 직업 검증 후 캐릭터를 생성하고 게임 씬을 로드. </summary>
         private void OnCreateCharacter()
         {
             var nameField = _root.Q<TextField>("input-name");
@@ -116,6 +121,7 @@ namespace AcelRPG.UI.Intro
             _sceneLoader.LoadFromSave(saveData);
         }
 
+        /// <summary> 게임 시작 버튼 핸들러. 기존 캐릭터 데이터를 로드하여 게임 씬으로 전환. </summary>
         private void OnStartGame()
         {
             var saveData = _charSelectManager.LoadCharacter();

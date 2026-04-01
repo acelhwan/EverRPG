@@ -71,7 +71,7 @@ namespace AcelRPG.UI.Common
             _isAnyPanelOpen = true;
         }
 
-        /// <summary> 열려있는 모든 패널을 닫는다. </summary>
+        /// <summary> 열려있는 모든 패널을 닫는다. null 체크 포함. </summary>
         public void CloseAll()
         {
             _inventoryUI?.Hide();

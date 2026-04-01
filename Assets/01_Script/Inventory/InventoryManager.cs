@@ -17,6 +17,7 @@ namespace AcelRPG.Inventory
             _service = ServiceLocator.Get<IInventoryService>();
         }
 
+        /// <summary> 아이템 인스턴스를 인벤토리에 추가. 성공 시 OnInventoryChanged 이벤트 발생. </summary>
         public bool AddItem(ItemInstance item)
         {
             bool result = _service.AddItem(item);
@@ -24,6 +25,7 @@ namespace AcelRPG.Inventory
             return result;
         }
 
+        /// <summary> 아이템 인스턴스를 인벤토리에서 제거. 성공 시 OnInventoryChanged 이벤트 발생. </summary>
         public bool RemoveItem(ItemInstance item, int amount = 1)
         {
             bool result = _service.RemoveItem(item, amount);
@@ -31,6 +33,7 @@ namespace AcelRPG.Inventory
             return result;
         }
 
+        /// <summary> 소비 아이템 사용. 성공 시 OnInventoryChanged 이벤트 발생. </summary>
         public bool UseItem(ItemInstance item)
         {
             bool result = _service.UseItem(item);

@@ -59,11 +59,10 @@ namespace AcelRPG.Monster
             _aliveCount--;
             _pendingRespawns++;
 
-            // 보상 처리
+            // 보상 처리 (RewardService) + 드롭 아이템 바닥에 스폰
             var rewardService = ServiceLocator.Get<IRewardService>();
             var result = rewardService.ProcessMonsterKill(_monsterData);
 
-            // 드롭 아이템을 바닥에 스폰
             if (result.Items != null)
             {
                 foreach (var item in result.Items)
@@ -75,6 +74,7 @@ namespace AcelRPG.Monster
             Destroy(monster.gameObject, 3f);
         }
 
+        /// <summary> 드롭 아이템을 월드에 스폰. 임시 Sphere 오브젝트 + ItemPickup 컴포넌트. </summary>
         private void SpawnDropItem(Vector3 position, ItemInstance item)
         {
             // 간단한 드롭 오브젝트 생성 (큐브 임시 사용)
