@@ -64,6 +64,18 @@ namespace EverRPG.Character
             CurrentMp = System.Math.Min(MaxMp, CurrentMp + amount);
         }
 
+        /// <summary> MP를 특정 값으로 직접 설정. 세이브 로드용. 0~MaxMp 범위로 클램프. </summary>
+        public void SetCurrentMp(int value)
+        {
+            CurrentMp = System.Math.Clamp(value, 0, MaxMp);
+        }
+
+        /// <summary> HP를 특정 값으로 직접 설정. 세이브 로드용. 0~MaxHp 범위로 클램프. </summary>
+        public void SetCurrentHp(int value)
+        {
+            CurrentHp = System.Math.Clamp(value, 0, MaxHp);
+        }
+
         /// <summary> 장비 보너스 스탯을 설정. EquipmentManager에서 장비 변경 시 호출. </summary>
         public void SetEquipmentBonus(int atk = 0, int def = 0, int hp = 0, int mp = 0)
         {

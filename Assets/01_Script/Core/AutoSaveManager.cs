@@ -172,7 +172,8 @@ namespace EverRPG.Core
                 lastMapId = _sceneLoader?.CurrentMap?.mapId ?? "",
                 inventoryItems = inventoryExport?.items,
                 equippedItems = inventoryExport?.equipment,
-                completedQuests = new System.Collections.Generic.List<string>(),
+                completedQuests = (questService as LocalQuestStateService)?.ExportCompletedQuests()
+                    ?? new System.Collections.Generic.List<string>(),
                 activeQuests = savedQuests,
                 equippedSkillIds = new string[0]
             };
@@ -201,19 +202,32 @@ namespace EverRPG.Core
             if (stats != null)
             {
                 stats.SetLevel(saveData.level);
-                // HP 복원 (SetLevel이 풀로 채우므로, 차이만큼 데미지)
-                int hpDiff = stats.MaxHp - saveData.currentHp;
-                if (hpDiff > 0) stats.TakeDamage(hpDiff);
+                // HP/MP를 저장된 값으로 정확히 복원
+                stats.SetCurrentHp(saveData.currentHp);
+                stats.SetCurrentMp(saveData.currentMp);
             }
 
             // EXP 복원
             var levelSystem = _gameManager?.LevelSystem;
             levelSystem?.SetExp(saveData.exp);
 
-            // 에플 복원
+            // 인벤토리 + 장비 + 에플 복원
             var inventoryService = ServiceLocator.Get<IInventoryService>() as LocalInventoryService;
-            if (inventoryService != null && saveData.eple > 0)
-                inventoryService.AddEple(saveData.eple);
+            var itemDatabase = _gameManager?.ItemDatabase;
+            if (inventoryService != null && itemDatabase != null)
+            {
+                inventoryService.LoadFromSave(
+                    saveData.inventoryItems,
+                    saveData.equippedItems,
+                    saveData.eple,
+                    (itemId) => itemDatabase.GetById(itemId)
+                );
+            }
+
+            // 완료된 퀘스트 복원
+            var questService = ServiceLocator.Get<IQuestStateService>() as LocalQuestStateService;
+            if (questService != null && saveData.completedQuests != null)
+                questService.LoadCompletedQuests(saveData.completedQuests);
 
             // 위치 복원
             if (saveData.position != null && _player != null)
@@ -224,9 +238,6 @@ namespace EverRPG.Core
                     saveData.position[2]);
                 _lastSavedPosition = _player.position;
             }
-
-            // 인벤토리 복원은 ItemData 룩업이 필요
-            // TODO: ItemDatabase 구현 후 연동
 
             Debug.Log($"[AutoSave] 로드 완료: {saveData.characterName} Lv.{saveData.level}");
         }

@@ -20,6 +20,11 @@ namespace EverRPG.Core
         /// <summary> 자동 세이브 매니저 참조 </summary>
         [SerializeField] private AutoSaveManager _autoSaveManager;
 
+        [Header("Database")]
+        /// <summary> 아이템 데이터베이스 — ID로 ItemData 조회용 </summary>
+        [SerializeField] private ItemDatabase _itemDatabase;
+        public ItemDatabase ItemDatabase => _itemDatabase;
+
         [Header("Settings")]
         [SerializeField] private int _inventoryMaxSlots = 50;
 

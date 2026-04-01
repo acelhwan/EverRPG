@@ -84,5 +84,20 @@ namespace EverRPG.Services
         {
             return _completed.Contains(quest.questId);
         }
+
+        /// <summary> 세이브 데이터에서 완료된 퀘스트 목록을 복원. 로드 시 호출. </summary>
+        public void LoadCompletedQuests(System.Collections.Generic.List<string> completedQuestIds)
+        {
+            _completed.Clear();
+            if (completedQuestIds == null) return;
+            foreach (var id in completedQuestIds)
+                _completed.Add(id);
+        }
+
+        /// <summary> 완료된 퀘스트 ID 목록을 내보내기. 저장 시 호출. </summary>
+        public System.Collections.Generic.List<string> ExportCompletedQuests()
+        {
+            return new System.Collections.Generic.List<string>(_completed);
+        }
     }
 }
