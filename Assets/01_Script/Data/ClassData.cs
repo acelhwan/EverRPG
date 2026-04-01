@@ -2,6 +2,7 @@ using UnityEngine;
 
 namespace AcelRPG.Data
 {
+    /// <summary> 직업 데이터 SO. 전사/궁수/마법사 등 직업별 기본 스탯과 스킬 풀 정의. </summary>
     [CreateAssetMenu(menuName = "AcelRPG/Data/Class")]
     public class ClassData : ScriptableObject
     {
@@ -26,7 +27,9 @@ namespace AcelRPG.Data
         public int defPerLevel;
 
         [Header("Skills")]
+        // 이 직업이 배울 수 있는 전체 스킬 목록
         public SkillData[] availableSkills;
+        // 캐릭터 생성 시 기본 장착되는 스킬 (최대 4개)
         public SkillData[] defaultSkills;
 
         [Header("Visual")]

@@ -2,10 +2,36 @@ using UnityEngine;
 
 namespace AcelRPG.Data
 {
-    public enum ItemType { Equipment, Consumable, Quest, Material }
-    public enum ItemGrade { Common, Uncommon, Rare, Epic, Legendary }
-    public enum EquipSlot { None, Weapon, Helmet, Chest, Pants, Gloves, Boots, Accessory }
+    public enum ItemType
+    {
+        Equipment,  // 장비 아이템
+        Consumable, // 소비 아이템
+        Quest,      // 퀘스트 아이템
+        Material    // 재료 아이템
+    }
 
+    public enum ItemGrade
+    {
+        Common,    // 일반 (흰색)
+        Uncommon,  // 고급 (초록)
+        Rare,      // 희귀 (파랑)
+        Epic,      // 영웅 (보라)
+        Legendary  // 전설 (주황)
+    }
+
+    public enum EquipSlot
+    {
+        None,       // 장착 불가
+        Weapon,     // 무기
+        Helmet,     // 투구
+        Chest,      // 상의
+        Pants,      // 하의
+        Gloves,     // 장갑
+        Boots,      // 신발
+        Accessory   // 악세서리
+    }
+
+    /// <summary> 아이템 데이터 SO. 장비/소비/퀘스트/재료 아이템의 공통 데이터 정의. </summary>
     [CreateAssetMenu(menuName = "AcelRPG/Data/Item")]
     public class ItemData : ScriptableObject
     {
