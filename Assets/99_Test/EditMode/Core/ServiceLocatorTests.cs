@@ -1,8 +1,8 @@
 // Assets/Tests/EditMode/Core/ServiceLocatorTests.cs
 using NUnit.Framework;
-using AcelRPG.Core;
+using EverRPG.Core;
 
-namespace AcelRPG.Tests.Core
+namespace EverRPG.Tests.Core
 {
     public class ServiceLocatorTests
     {

@@ -1,9 +1,9 @@
 using UnityEngine;
 using UnityEngine.UIElements;
-using AcelRPG.Core;
-using AcelRPG.Services;
+using EverRPG.Core;
+using EverRPG.Services;
 
-namespace AcelRPG.UI.Quest
+namespace EverRPG.UI.Quest
 {
     /// <summary> 퀘스트 로그 UI 컨트롤러. 진행 중인 퀘스트 목록과 목표 진행도를 표시. </summary>
     public class QuestLogUIController : MonoBehaviour

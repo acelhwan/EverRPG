@@ -1,6 +1,6 @@
-using AcelRPG.Data;
+using EverRPG.Data;
 
-namespace AcelRPG.Services
+namespace EverRPG.Services
 {
     /// <summary> 보상 처리 결과. 에플, 경험치, 드롭 아이템 목록을 담는다. </summary>
     public struct RewardResult

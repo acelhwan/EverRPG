@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace AcelRPG.Data
+namespace EverRPG.Data
 {
     public enum ItemType
     {
@@ -32,7 +32,7 @@ namespace AcelRPG.Data
     }
 
     /// <summary> 아이템 데이터 SO. 장비/소비/퀘스트/재료 아이템의 공통 데이터 정의. </summary>
-    [CreateAssetMenu(menuName = "AcelRPG/Data/Item")]
+    [CreateAssetMenu(menuName = "EverRPG/Data/Item")]
     public class ItemData : ScriptableObject
     {
         [Header("Basic Info")]

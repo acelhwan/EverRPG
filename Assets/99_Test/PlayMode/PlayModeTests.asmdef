@@ -2,7 +2,7 @@
     "name": "PlayModeTests",
     "rootNamespace": "",
     "references": [
-        "AcelRPG"
+        "EverRPG"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

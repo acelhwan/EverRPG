@@ -1,9 +1,9 @@
 using UnityEngine;
-using AcelRPG.Core;
-using AcelRPG.Data;
-using AcelRPG.Services;
+using EverRPG.Core;
+using EverRPG.Data;
+using EverRPG.Services;
 
-namespace AcelRPG.Quest
+namespace EverRPG.Quest
 {
     /// <summary> 퀘스트 매니저. 퀘스트 수락/완료/진행 보고를 조율하는 중앙 관리자. </summary>
     public class QuestManager : MonoBehaviour

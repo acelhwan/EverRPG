@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace AcelRPG.UI.HUD
+namespace EverRPG.UI.HUD
 {
     /// <summary> 가상 조이스틱. 터치 드래그로 [-1,1] 범위의 2D 입력값을 생성. </summary>
     public class VirtualJoystick

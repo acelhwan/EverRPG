@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace AcelRPG.Save
+namespace EverRPG.Save
 {
     /// <summary> 전체 게임 세이브 데이터 구조. JSON 직렬화 대상. </summary>
     [System.Serializable]

@@ -1,10 +1,10 @@
 using UnityEngine;
-using AcelRPG.Core;
-using AcelRPG.Data;
-using AcelRPG.Services;
-using AcelRPG.Quest;
+using EverRPG.Core;
+using EverRPG.Data;
+using EverRPG.Services;
+using EverRPG.Quest;
 
-namespace AcelRPG.Inventory
+namespace EverRPG.Inventory
 {
     /// <summary> 필드 드롭 아이템 오브젝트. 플레이어 접근 시 자동 획득하여 인벤토리에 추가. </summary>
     public class ItemPickup : MonoBehaviour

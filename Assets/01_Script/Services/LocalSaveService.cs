@@ -1,12 +1,12 @@
 using UnityEngine;
-using AcelRPG.Save;
+using EverRPG.Save;
 
-namespace AcelRPG.Services
+namespace EverRPG.Services
 {
     /// <summary> PlayerPrefs 기반 로컬 세이브 구현. JSON 직렬화하여 저장. </summary>
     public class LocalSaveService : ISaveService
     {
-        private const string SaveKey = "AcelRPG_SaveData";
+        private const string SaveKey = "EverRPG_SaveData";
 
         public void Save(SaveData data)
         {

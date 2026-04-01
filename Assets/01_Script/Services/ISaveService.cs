@@ -1,6 +1,6 @@
-using AcelRPG.Save;
+using EverRPG.Save;
 
-namespace AcelRPG.Services
+namespace EverRPG.Services
 {
     /// <summary> 세이브 서비스 인터페이스. MVP는 PlayerPrefs JSON, 이후 서버 DB로 교체. </summary>
     public interface ISaveService

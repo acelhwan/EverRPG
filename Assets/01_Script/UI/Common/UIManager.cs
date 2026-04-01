@@ -1,13 +1,13 @@
 using UnityEngine;
-using AcelRPG.UI.Inventory;
-using AcelRPG.UI.Quest;
-using AcelRPG.UI.Character;
-using AcelRPG.UI.Skill;
-using AcelRPG.UI.Map;
-using AcelRPG.UI.Settings;
-using AcelRPG.Core;
+using EverRPG.UI.Inventory;
+using EverRPG.UI.Quest;
+using EverRPG.UI.Character;
+using EverRPG.UI.Skill;
+using EverRPG.UI.Map;
+using EverRPG.UI.Settings;
+using EverRPG.Core;
 
-namespace AcelRPG.UI.Common
+namespace EverRPG.UI.Common
 {
     /// <summary> UI 매니저. 인게임 패널 6종의 열기/닫기를 관리. </summary>
     public class UIManager : MonoBehaviour

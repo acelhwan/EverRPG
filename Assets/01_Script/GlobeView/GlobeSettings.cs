@@ -1,9 +1,9 @@
 using UnityEngine;
 
-namespace AcelRPG.GlobeView
+namespace EverRPG.GlobeView
 {
     /// <summary> 글로브 뷰 설정 SO. 구면 곡률 파라미터를 관리. </summary>
-    [CreateAssetMenu(menuName = "AcelRPG/Settings/Globe Settings")]
+    [CreateAssetMenu(menuName = "EverRPG/Settings/Globe Settings")]
     public class GlobeSettings : ScriptableObject
     {
         [Header("Curvature")]

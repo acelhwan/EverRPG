@@ -1,8 +1,8 @@
 using UnityEngine;
-using AcelRPG.Data;
-using AcelRPG.Services;
+using EverRPG.Data;
+using EverRPG.Services;
 
-namespace AcelRPG.Core
+namespace EverRPG.Core
 {
     /// <summary> 상점 매니저. NPC 상점에서 아이템 구매/판매를 처리. </summary>
     public class ShopManager : MonoBehaviour

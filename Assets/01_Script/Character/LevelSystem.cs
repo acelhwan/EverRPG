@@ -1,7 +1,7 @@
 using UnityEngine;
-using AcelRPG.Data;
+using EverRPG.Data;
 
-namespace AcelRPG.Character
+namespace EverRPG.Character
 {
     /// <summary> 레벨 시스템. 경험치 획득, 레벨업 판정, 레벨업 시 스탯 갱신을 처리. </summary>
     public class LevelSystem

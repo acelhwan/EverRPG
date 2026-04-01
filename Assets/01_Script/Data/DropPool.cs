@@ -1,9 +1,9 @@
 using UnityEngine;
 
-namespace AcelRPG.Data
+namespace EverRPG.Data
 {
     /// <summary> 드롭 풀. 레벨대/등급별 아이템 그룹. 여러 몬스터가 공유하여 사용. </summary>
-    [CreateAssetMenu(menuName = "AcelRPG/Data/Drop Pool")]
+    [CreateAssetMenu(menuName = "EverRPG/Data/Drop Pool")]
     public class DropPool : ScriptableObject
     {
         [Header("Pool Info")]

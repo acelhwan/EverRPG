@@ -1,9 +1,9 @@
 using UnityEngine;
 using UnityEngine.AI;
-using AcelRPG.Character;
-using AcelRPG.Data;
+using EverRPG.Character;
+using EverRPG.Data;
 
-namespace AcelRPG.Monster
+namespace EverRPG.Monster
 {
     /// <summary> 몬스터 AI 컨트롤러. FSM 기반으로 Idle/Patrol/Chase/Attack/Return/Death 상태를 관리. NavMeshAgent로 이동. </summary>
     [RequireComponent(typeof(NavMeshAgent))]

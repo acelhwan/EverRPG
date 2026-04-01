@@ -1,9 +1,9 @@
 using UnityEngine;
 using UnityEngine.UIElements;
-using AcelRPG.Core;
-using AcelRPG.Data;
+using EverRPG.Core;
+using EverRPG.Data;
 
-namespace AcelRPG.UI.Map
+namespace EverRPG.UI.Map
 {
     /// <summary> 지도 UI 컨트롤러. 현재 맵과 이동 가능한 맵 목록을 표시. </summary>
     public class MapUIController : MonoBehaviour

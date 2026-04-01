@@ -1,9 +1,9 @@
 using UnityEngine;
 
-namespace AcelRPG.Data
+namespace EverRPG.Data
 {
     /// <summary> 등급별 랜덤 스탯 규칙 테이블. 등급에 따라 부여되는 랜덤 스탯 개수와 배율을 정의. </summary>
-    [CreateAssetMenu(menuName = "AcelRPG/Data/Grade Stat Table")]
+    [CreateAssetMenu(menuName = "EverRPG/Data/Grade Stat Table")]
     public class GradeStatTable : ScriptableObject
     {
         public GradeStatRule[] rules;

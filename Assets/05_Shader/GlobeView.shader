@@ -1,4 +1,4 @@
-Shader "AcelRPG/GlobeView"
+Shader "EverRPG/GlobeView"
 {
     Properties
     {

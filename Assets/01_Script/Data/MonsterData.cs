@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace AcelRPG.Data
+namespace EverRPG.Data
 {
     public enum MonsterGrade
     {
@@ -10,7 +10,7 @@ namespace AcelRPG.Data
     }
 
     /// <summary> 몬스터 데이터 SO. 스탯, AI 파라미터, 보상, 스폰 설정을 정의. </summary>
-    [CreateAssetMenu(menuName = "AcelRPG/Data/Monster")]
+    [CreateAssetMenu(menuName = "EverRPG/Data/Monster")]
     public class MonsterData : ScriptableObject
     {
         [Header("Basic Info")]

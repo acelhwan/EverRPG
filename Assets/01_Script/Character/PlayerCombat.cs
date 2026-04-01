@@ -1,7 +1,7 @@
 using UnityEngine;
-using AcelRPG.Data;
+using EverRPG.Data;
 
-namespace AcelRPG.Character
+namespace EverRPG.Character
 {
     /// <summary> 플레이어 전투 시스템. 기본 공격(자동 타겟팅) + 스킬 4슬롯 사용. </summary>
     public class PlayerCombat : MonoBehaviour

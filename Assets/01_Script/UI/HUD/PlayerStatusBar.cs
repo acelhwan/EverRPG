@@ -1,7 +1,7 @@
 using UnityEngine.UIElements;
-using AcelRPG.Character;
+using EverRPG.Character;
 
-namespace AcelRPG.UI.HUD
+namespace EverRPG.UI.HUD
 {
     /// <summary> 플레이어 상태바 UI. HP/MP/EXP 바와 레벨 텍스트를 갱신. </summary>
     public class PlayerStatusBar

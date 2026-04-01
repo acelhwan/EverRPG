@@ -1,9 +1,9 @@
 using NUnit.Framework;
 using UnityEngine;
-using AcelRPG.Data;
-using AcelRPG.Services;
+using EverRPG.Data;
+using EverRPG.Services;
 
-namespace AcelRPG.Tests.Services
+namespace EverRPG.Tests.Services
 {
     /// <summary> LocalInventoryService 단위 테스트. ItemInstance 기반 인벤토리 동작 검증. </summary>
     public class InventoryServiceTests

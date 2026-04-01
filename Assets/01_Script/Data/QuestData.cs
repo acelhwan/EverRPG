@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace AcelRPG.Data
+namespace EverRPG.Data
 {
     public enum QuestType
     {
@@ -45,7 +45,7 @@ namespace AcelRPG.Data
     }
 
     /// <summary> 퀘스트 데이터 SO. 퀘스트 정보, 목표, 대화, 보상을 정의. </summary>
-    [CreateAssetMenu(menuName = "AcelRPG/Data/Quest")]
+    [CreateAssetMenu(menuName = "EverRPG/Data/Quest")]
     public class QuestData : ScriptableObject
     {
         [Header("Basic Info")]

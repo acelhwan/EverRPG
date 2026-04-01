@@ -1,4 +1,4 @@
-namespace AcelRPG.Monster
+namespace EverRPG.Monster
 {
     public enum MonsterState
     {

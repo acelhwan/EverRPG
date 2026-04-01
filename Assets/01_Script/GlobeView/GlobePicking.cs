@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace AcelRPG.GlobeView
+namespace EverRPG.GlobeView
 {
     /// <summary> 글로브 뷰 터치 피킹. 화면 터치를 평면 월드 좌표로 변환. Globe Transform은 렌더링 전용이므로 역변환 불필요. </summary>
     public class GlobePicking : MonoBehaviour

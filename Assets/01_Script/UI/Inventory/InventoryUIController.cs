@@ -1,10 +1,10 @@
 using UnityEngine;
 using UnityEngine.UIElements;
-using AcelRPG.Core;
-using AcelRPG.Data;
-using AcelRPG.Services;
+using EverRPG.Core;
+using EverRPG.Data;
+using EverRPG.Services;
 
-namespace AcelRPG.UI.Inventory
+namespace EverRPG.UI.Inventory
 {
     /// <summary> 인벤토리 UI 컨트롤러. 탭 필터, 가방 그리드, 장비 패널을 관리. </summary>
     public class InventoryUIController : MonoBehaviour

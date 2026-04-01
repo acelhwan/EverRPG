@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace AcelRPG.Core
+namespace EverRPG.Core
 {
     /// <summary> 제네릭 타입 데이터를 전달하는 SO 이벤트 채널. Action&lt;T&gt; 기반. </summary>
     public abstract class GameEvent<T> : ScriptableObject
@@ -27,10 +27,10 @@ namespace AcelRPG.Core
     }
 
     /// <summary> int 값을 전달하는 이벤트 (예: 데미지 수치, 골드 변경량) </summary>
-    [CreateAssetMenu(menuName = "AcelRPG/Events/Int Event")]
+    [CreateAssetMenu(menuName = "EverRPG/Events/Int Event")]
     public class IntEvent : GameEvent<int> { }
 
     /// <summary> string 값을 전달하는 이벤트 (예: 시스템 메시지, NPC 대사) </summary>
-    [CreateAssetMenu(menuName = "AcelRPG/Events/String Event")]
+    [CreateAssetMenu(menuName = "EverRPG/Events/String Event")]
     public class StringEvent : GameEvent<string> { }
 }

@@ -1,9 +1,9 @@
 using UnityEngine;
 using UnityEngine.UIElements;
-using AcelRPG.Core;
-using AcelRPG.Data;
+using EverRPG.Core;
+using EverRPG.Data;
 
-namespace AcelRPG.UI.Intro
+namespace EverRPG.UI.Intro
 {
     /// <summary> Intro 씬 UI 컨트롤러. 로그인 → 캐릭터 생성/선택 → 게임 시작 흐름 관리. </summary>
     public class IntroUIController : MonoBehaviour

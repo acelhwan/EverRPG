@@ -1,10 +1,10 @@
 using UnityEngine;
-using AcelRPG.Core;
-using AcelRPG.Character;
-using AcelRPG.Data;
-using AcelRPG.Services;
+using EverRPG.Core;
+using EverRPG.Character;
+using EverRPG.Data;
+using EverRPG.Services;
 
-namespace AcelRPG.Inventory
+namespace EverRPG.Inventory
 {
     /// <summary> 장비 관리자. 장비 장착/해제 시 스탯 재계산을 담당. </summary>
     public class EquipmentManager : MonoBehaviour

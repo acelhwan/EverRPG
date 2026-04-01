@@ -1,7 +1,7 @@
 using System.Collections.Generic;
-using AcelRPG.Data;
+using EverRPG.Data;
 
-namespace AcelRPG.Services
+namespace EverRPG.Services
 {
     /// <summary> 인벤토리 서비스 인터페이스. MVP는 로컬, 이후 서버 구현체로 교체. </summary>
     public interface IInventoryService

@@ -1,9 +1,9 @@
 using UnityEngine;
-using AcelRPG.Data;
-using AcelRPG.Save;
-using AcelRPG.Services;
+using EverRPG.Data;
+using EverRPG.Save;
+using EverRPG.Services;
 
-namespace AcelRPG.Core
+namespace EverRPG.Core
 {
     /// <summary> 캐릭터 생성/선택 매니저. MVP는 1캐릭터만 지원. </summary>
     public class CharacterSelectManager : MonoBehaviour

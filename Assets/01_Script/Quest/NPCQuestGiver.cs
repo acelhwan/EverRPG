@@ -1,9 +1,9 @@
 using UnityEngine;
-using AcelRPG.Core;
-using AcelRPG.Data;
-using AcelRPG.Services;
+using EverRPG.Core;
+using EverRPG.Data;
+using EverRPG.Services;
 
-namespace AcelRPG.Quest
+namespace EverRPG.Quest
 {
     /// <summary> NPC 퀘스트 부여자. 보유 퀘스트 중 수락/완료 가능한 퀘스트를 제공. </summary>
     public class NPCQuestGiver : MonoBehaviour

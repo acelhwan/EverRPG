@@ -1,7 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
 
-namespace AcelRPG.Data
+namespace EverRPG.Data
 {
     /// <summary> 드롭 테이블의 개별 직접 드롭 항목. 아이템, 확률, 수량 범위를 정의. </summary>
     [System.Serializable]
@@ -24,7 +24,7 @@ namespace AcelRPG.Data
     }
 
     /// <summary> 몬스터 드롭 테이블 SO. 화폐(에플), 직접 드롭, 풀 참조를 관리. </summary>
-    [CreateAssetMenu(menuName = "AcelRPG/Data/Drop Table")]
+    [CreateAssetMenu(menuName = "EverRPG/Data/Drop Table")]
     public class DropTable : ScriptableObject
     {
         [Header("Currency (에플)")]

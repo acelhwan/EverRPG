@@ -1,10 +1,10 @@
 using UnityEngine;
 using UnityEngine.UIElements;
-using AcelRPG.Core;
-using AcelRPG.Character;
-using AcelRPG.Services;
+using EverRPG.Core;
+using EverRPG.Character;
+using EverRPG.Services;
 
-namespace AcelRPG.UI.Character
+namespace EverRPG.UI.Character
 {
     /// <summary> 캐릭터 창 UI 컨트롤러. 스탯, 레벨, 경험치, 에플 보유량을 표시. </summary>
     public class CharacterWindowController : MonoBehaviour

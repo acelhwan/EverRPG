@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace AcelRPG.Data
+namespace EverRPG.Data
 {
     /// <summary> 런타임 아이템 인스턴스. ItemData(템플릿)를 참조하며 개별 랜덤 스탯을 보유. </summary>
     [System.Serializable]

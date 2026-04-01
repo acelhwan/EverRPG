@@ -1,10 +1,10 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using AcelRPG.Data;
-using AcelRPG.Services;
-using AcelRPG.Save;
+using EverRPG.Data;
+using EverRPG.Services;
+using EverRPG.Save;
 
-namespace AcelRPG.Core
+namespace EverRPG.Core
 {
     /// <summary> 씬 로더. 맵 간 이동, 로딩 처리, 위치 저장/복원을 담당. </summary>
     public class SceneLoader : MonoBehaviour

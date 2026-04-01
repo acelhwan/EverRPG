@@ -1,6 +1,6 @@
 using UnityEngine.UIElements;
 
-namespace AcelRPG.UI.HUD
+namespace EverRPG.UI.HUD
 {
     /// <summary> 액션 버튼 매니저. HUD 우측의 ATK/스킬/점프/포션 버튼 클릭을 이벤트로 전달. </summary>
     public class ActionButtons

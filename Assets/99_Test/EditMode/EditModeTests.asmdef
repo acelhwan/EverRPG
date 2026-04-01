@@ -2,7 +2,7 @@
     "name": "EditModeTests",
     "rootNamespace": "",
     "references": [
-        "AcelRPG"
+        "EverRPG"
     ],
     "includePlatforms": [
         "Editor"

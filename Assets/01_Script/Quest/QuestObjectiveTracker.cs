@@ -1,7 +1,7 @@
 using UnityEngine;
-using AcelRPG.Monster;
+using EverRPG.Monster;
 
-namespace AcelRPG.Quest
+namespace EverRPG.Quest
 {
     /// <summary> 퀘스트 목표 추적 브릿지. 전투/아이템 이벤트를 감지하여 QuestManager에 보고. </summary>
     public class QuestObjectiveTracker : MonoBehaviour

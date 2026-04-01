@@ -1,7 +1,7 @@
 using NUnit.Framework;
-using AcelRPG.Monster;
+using EverRPG.Monster;
 
-namespace AcelRPG.Tests.Monster
+namespace EverRPG.Tests.Monster
 {
     public class MonsterFSMTests
     {

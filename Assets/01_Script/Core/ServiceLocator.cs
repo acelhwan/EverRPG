@@ -2,7 +2,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace AcelRPG.Core
+namespace EverRPG.Core
 {
     /// <summary> 서비스 로케이터 — 전역 서비스 레지스트리. DI 컨테이너 대체용. </summary>
     public static class ServiceLocator

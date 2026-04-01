@@ -1,7 +1,7 @@
 using UnityEngine;
-using AcelRPG.Data;
+using EverRPG.Data;
 
-namespace AcelRPG.Core
+namespace EverRPG.Core
 {
     /// <summary> 맵 포탈. 플레이어가 접근하면 다른 맵으로 이동시킨다. </summary>
     public class MapPortal : MonoBehaviour

@@ -1,9 +1,9 @@
 using UnityEngine;
 
-namespace AcelRPG.Data
+namespace EverRPG.Data
 {
     /// <summary> 맵 데이터 SO. 씬 이름, 스폰 위치, 연결된 맵 정보를 정의. </summary>
-    [CreateAssetMenu(menuName = "AcelRPG/Data/Map")]
+    [CreateAssetMenu(menuName = "EverRPG/Data/Map")]
     public class MapData : ScriptableObject
     {
         [Header("Basic Info")]

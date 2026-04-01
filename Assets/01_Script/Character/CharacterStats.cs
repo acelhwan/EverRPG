@@ -1,6 +1,6 @@
-using AcelRPG.Data;
+using EverRPG.Data;
 
-namespace AcelRPG.Character
+namespace EverRPG.Character
 {
     /// <summary> 캐릭터 스탯 관리. 레벨/장비에 따른 HP/MP/ATK/DEF 계산, 데미지/힐 처리. </summary>
     public class CharacterStats

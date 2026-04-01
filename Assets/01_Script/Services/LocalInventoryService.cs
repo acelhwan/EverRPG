@@ -1,9 +1,9 @@
 using System.Collections.Generic;
 using System.Linq;
-using AcelRPG.Data;
-using AcelRPG.Save;
+using EverRPG.Data;
+using EverRPG.Save;
 
-namespace AcelRPG.Services
+namespace EverRPG.Services
 {
     /// <summary> 로컬 인벤토리 서비스 구현. MVP용. 메모리에서 인벤토리를 관리한다. </summary>
     public class LocalInventoryService : IInventoryService

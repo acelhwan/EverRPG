@@ -1,12 +1,12 @@
 using UnityEngine;
 
-namespace AcelRPG.Core
+namespace EverRPG.Core
 {
     /// <summary> 인증 매니저. MVP는 게스트 로그인. PlayerPrefs에 ID 저장, 자동 로그인 지원. </summary>
     public class AuthManager : MonoBehaviour
     {
-        private const string GuestIdKey = "AcelRPG_GuestId";
-        private const string IsLoggedInKey = "AcelRPG_IsLoggedIn";
+        private const string GuestIdKey = "EverRPG_GuestId";
+        private const string IsLoggedInKey = "EverRPG_IsLoggedIn";
 
         /// <summary> 현재 로그인된 유저 ID </summary>
         public string UserId { get; private set; }

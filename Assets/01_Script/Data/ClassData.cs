@@ -1,9 +1,9 @@
 using UnityEngine;
 
-namespace AcelRPG.Data
+namespace EverRPG.Data
 {
     /// <summary> 직업 데이터 SO. 전사/궁수/마법사 등 직업별 기본 스탯과 스킬 풀 정의. </summary>
-    [CreateAssetMenu(menuName = "AcelRPG/Data/Class")]
+    [CreateAssetMenu(menuName = "EverRPG/Data/Class")]
     public class ClassData : ScriptableObject
     {
         [Header("Basic Info")]

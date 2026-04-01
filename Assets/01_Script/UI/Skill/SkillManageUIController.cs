@@ -1,9 +1,9 @@
 using UnityEngine;
 using UnityEngine.UIElements;
-using AcelRPG.Character;
-using AcelRPG.Data;
+using EverRPG.Character;
+using EverRPG.Data;
 
-namespace AcelRPG.UI.Skill
+namespace EverRPG.UI.Skill
 {
     /// <summary> 스킬 관리 UI 컨트롤러. 보유 스킬 목록 표시 + 4슬롯 장착 관리. </summary>
     public class SkillManageUIController : MonoBehaviour

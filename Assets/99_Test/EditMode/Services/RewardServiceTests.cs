@@ -1,10 +1,10 @@
 using NUnit.Framework;
 using UnityEngine;
-using AcelRPG.Core;
-using AcelRPG.Data;
-using AcelRPG.Services;
+using EverRPG.Core;
+using EverRPG.Data;
+using EverRPG.Services;
 
-namespace AcelRPG.Tests.Services
+namespace EverRPG.Tests.Services
 {
     public class RewardServiceTests
     {

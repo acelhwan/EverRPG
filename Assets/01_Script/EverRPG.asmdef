@@ -1,6 +1,6 @@
 {
-    "name": "AcelRPG",
-    "rootNamespace": "AcelRPG",
+    "name": "EverRPG",
+    "rootNamespace": "EverRPG",
     "references": [],
     "includePlatforms": [],
     "excludePlatforms": [],

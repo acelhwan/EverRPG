@@ -1,10 +1,10 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace AcelRPG.Core
+namespace EverRPG.Core
 {
     /// <summary> ScriptableObject 기반 이벤트 채널. 시스템 간 느슨한 결합을 위한 옵저버 패턴 구현. </summary>
-    [CreateAssetMenu(menuName = "AcelRPG/Events/Game Event")]
+    [CreateAssetMenu(menuName = "EverRPG/Events/Game Event")]
     public class GameEvent : ScriptableObject
     {
         private readonly List<GameEventListener> _listeners = new();

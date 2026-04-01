@@ -1,9 +1,9 @@
 using NUnit.Framework;
 using UnityEngine;
-using AcelRPG.Character;
-using AcelRPG.Data;
+using EverRPG.Character;
+using EverRPG.Data;
 
-namespace AcelRPG.Tests.Character
+namespace EverRPG.Tests.Character
 {
     public class CharacterStatsTests
     {

@@ -1,8 +1,8 @@
 using UnityEngine;
 using UnityEngine.UIElements;
-using AcelRPG.Data;
+using EverRPG.Data;
 
-namespace AcelRPG.UI.Quest
+namespace EverRPG.UI.Quest
 {
     /// <summary> NPC 대화 UI 컨트롤러. 퀘스트 수락/완료 대화 흐름을 관리. </summary>
     public class DialogueUIController : MonoBehaviour

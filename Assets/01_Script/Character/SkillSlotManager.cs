@@ -1,6 +1,6 @@
-using AcelRPG.Data;
+using EverRPG.Data;
 
-namespace AcelRPG.Character
+namespace EverRPG.Character
 {
     /// <summary> 스킬 슬롯 관리자. 4개 슬롯에 스킬 장착/해제, 쿨다운 타이머 관리. </summary>
     public class SkillSlotManager

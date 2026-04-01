@@ -1,9 +1,9 @@
 using NUnit.Framework;
 using UnityEngine;
-using AcelRPG.Data;
-using AcelRPG.Services;
+using EverRPG.Data;
+using EverRPG.Services;
 
-namespace AcelRPG.Tests.Services
+namespace EverRPG.Tests.Services
 {
     public class QuestStateServiceTests
     {

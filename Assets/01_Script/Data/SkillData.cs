@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace AcelRPG.Data
+namespace EverRPG.Data
 {
     public enum SkillTargetType
     {
@@ -15,7 +15,7 @@ namespace AcelRPG.Data
     }
 
     /// <summary> 스킬 데이터 SO. 각 직업이 보유하는 개별 스킬의 속성 정의. </summary>
-    [CreateAssetMenu(menuName = "AcelRPG/Data/Skill")]
+    [CreateAssetMenu(menuName = "EverRPG/Data/Skill")]
     public class SkillData : ScriptableObject
     {
         [Header("Basic Info")]

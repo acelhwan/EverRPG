@@ -1,8 +1,8 @@
 using UnityEngine;
 using UnityEngine.UIElements;
-using AcelRPG.Core;
+using EverRPG.Core;
 
-namespace AcelRPG.UI.Settings
+namespace EverRPG.UI.Settings
 {
     /// <summary> 설정 UI 컨트롤러. BGM/SFX 볼륨, 그래픽 품질, 로그아웃 처리. </summary>
     public class SettingsUIController : MonoBehaviour

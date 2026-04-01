@@ -1,7 +1,7 @@
 using System.Collections.Generic;
-using AcelRPG.Data;
+using EverRPG.Data;
 
-namespace AcelRPG.Services
+namespace EverRPG.Services
 {
     public enum QuestStatus
     {
