@@ -7,11 +7,14 @@ namespace AcelRPG.Save
     public class SaveData
     {
         public string classId;
+        public string characterName;
         public int level;
         public int exp;
         public int gold;
+        public int eple;
         public int currentHp;
         public int currentMp;
+        public string lastMapId;
         public float[] position;
 
         public List<SavedItem> inventoryItems;
