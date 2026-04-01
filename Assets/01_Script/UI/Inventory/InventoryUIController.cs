@@ -6,6 +6,7 @@ using AcelRPG.Services;
 
 namespace AcelRPG.UI.Inventory
 {
+    /// <summary> 인벤토리 UI 컨트롤러. 탭 필터, 가방 그리드, 장비 패널을 관리. </summary>
     public class InventoryUIController : MonoBehaviour
     {
         [SerializeField] private UIDocument _document;
@@ -33,23 +34,27 @@ namespace AcelRPG.UI.Inventory
             RefreshGrid();
         }
 
+        /// <summary> 인벤토리 화면 표시/숨김. </summary>
         public void Show()
         {
             _root.style.display = DisplayStyle.Flex;
             RefreshGrid();
         }
 
+        /// <summary> 인벤토리 화면 표시/숨김. </summary>
         public void Hide()
         {
             _root.style.display = DisplayStyle.None;
         }
 
+        // 탭 필터 변경 시 그리드 새로고침
         private void SetFilter(ItemType? filter)
         {
             _currentFilter = filter;
             RefreshGrid();
         }
 
+        // 현재 필터에 맞는 아이템만 그리드에 표시
         private void RefreshGrid()
         {
             _bagGrid.Clear();
@@ -91,6 +96,7 @@ namespace AcelRPG.UI.Inventory
             _bagCount.text = $"{items.Count}/{_service.MaxSlots}";
         }
 
+        // 아이템 등급별 테두리 색상 반환
         private Color GetGradeColor(ItemGrade grade) => grade switch
         {
             ItemGrade.Common => new Color(0.6f, 0.6f, 0.6f),

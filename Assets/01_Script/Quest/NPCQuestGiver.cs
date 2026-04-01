@@ -5,6 +5,7 @@ using AcelRPG.Services;
 
 namespace AcelRPG.Quest
 {
+    /// <summary> NPC 퀘스트 부여자. 보유 퀘스트 중 수락/완료 가능한 퀘스트를 제공. </summary>
     public class NPCQuestGiver : MonoBehaviour
     {
         [SerializeField] private QuestData[] _availableQuests;
@@ -22,6 +23,7 @@ namespace AcelRPG.Quest
             _questState = ServiceLocator.Get<IQuestStateService>();
         }
 
+        /// <summary> 현재 상호작용할 퀘스트 반환. 완료 가능 → 수락 가능 순으로 우선순위. </summary>
         public QuestData GetCurrentQuest()
         {
             foreach (var quest in _availableQuests)
@@ -41,6 +43,7 @@ namespace AcelRPG.Quest
             return null;
         }
 
+        /// <summary> NPC 머리 위 마커 타입 반환. UI에서 !/?/없음 표시용. </summary>
         public NPCMarkerType GetMarkerType()
         {
             foreach (var quest in _availableQuests)
@@ -55,5 +58,10 @@ namespace AcelRPG.Quest
         }
     }
 
-    public enum NPCMarkerType { None, Available, Complete }
+    public enum NPCMarkerType
+    {
+        None,      // 마커 없음
+        Available, // ! 마커 (수락 가능)
+        Complete   // ? 마커 (완료 가능)
+    }
 }

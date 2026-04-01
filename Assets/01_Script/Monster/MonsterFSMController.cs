@@ -5,6 +5,7 @@ using AcelRPG.Data;
 
 namespace AcelRPG.Monster
 {
+    /// <summary> 몬스터 AI 컨트롤러. FSM 기반으로 Idle/Patrol/Chase/Attack/Return/Death 상태를 관리. NavMeshAgent로 이동. </summary>
     [RequireComponent(typeof(NavMeshAgent))]
     [RequireComponent(typeof(DamageReceiver))]
     public class MonsterFSMController : MonoBehaviour
@@ -33,6 +34,7 @@ namespace AcelRPG.Monster
             _damageReceiver = GetComponent<DamageReceiver>();
         }
 
+        /// <summary> 몬스터 초기화. MonsterData로 스탯/AI 설정, 플레이어 참조 연결. MonsterSpawner에서 호출. </summary>
         public void Initialize(MonsterData data, Transform player)
         {
             _data = data;
@@ -68,6 +70,7 @@ namespace AcelRPG.Monster
             }
         }
 
+        // 대기 → 일정 시간 후 배회, 플레이어 감지 시 추적
         private void UpdateIdle()
         {
             _patrolTimer += Time.deltaTime;
@@ -82,6 +85,7 @@ namespace AcelRPG.Monster
                 _fsm.TransitionTo(MonsterState.Chase);
         }
 
+        // 랜덤 지점 배회, 플레이어 감지 시 추적, 도착 시 대기
         private void UpdatePatrol()
         {
             _agent.SetDestination(_patrolTarget);
@@ -94,6 +98,7 @@ namespace AcelRPG.Monster
                 _fsm.TransitionTo(MonsterState.Idle);
         }
 
+        // 플레이어 추적, 리쉬 범위 초과 시 복귀, 공격 범위 진입 시 공격
         private void UpdateChase()
         {
             if (!IsPlayerInRange(_data.leashRange) || IsOutOfLeash())
@@ -106,6 +111,7 @@ namespace AcelRPG.Monster
                 _fsm.TransitionTo(MonsterState.Attack);
         }
 
+        // 공격 쿨다운 기반 공격 실행, 범위 이탈 시 추적 전환
         private void UpdateAttack()
         {
             _agent.ResetPath();
@@ -123,6 +129,7 @@ namespace AcelRPG.Monster
             }
         }
 
+        // 스폰 지점으로 복귀, 도착 시 체력 회복 + 대기 전환
         private void UpdateReturn()
         {
             _agent.SetDestination(_spawnPosition);

@@ -3,10 +3,13 @@ using AcelRPG.Data;
 
 namespace AcelRPG.Character
 {
+    /// <summary> 플레이어 전투 시스템. 기본 공격(자동 타겟팅) + 스킬 4슬롯 사용. </summary>
     public class PlayerCombat : MonoBehaviour
     {
         [Header("Settings")]
+        // 기본 공격 자동 타겟팅 범위
         [SerializeField] private float _autoTargetRange = 5f;
+        // 몬스터 레이어 마스크 (Physics.OverlapSphere 필터)
         [SerializeField] private LayerMask _monsterLayer;
 
         private CharacterStats _stats;
@@ -28,6 +31,7 @@ namespace AcelRPG.Character
             _skillSlots?.UpdateCooldowns(Time.deltaTime);
         }
 
+        /// <summary> 기본 공격. 범위 내 가장 가까운 몬스터를 자동 타겟팅하여 ATK만큼 데미지. </summary>
         public void BasicAttack()
         {
             if (_stats.IsDead) return;
@@ -42,6 +46,7 @@ namespace AcelRPG.Character
             }
         }
 
+        /// <summary> 스킬 사용. 슬롯 인덱스(0~3), MP 소모, 쿨다운 체크 후 단일/범위 공격 실행. </summary>
         public void UseSkill(int slotIndex)
         {
             if (_stats.IsDead) return;
@@ -74,6 +79,7 @@ namespace AcelRPG.Character
             OnSkillUsed?.Invoke(skill, slotIndex);
         }
 
+        /// <summary> 지정 범위 내 가장 가까운 살아있는 몬스터를 찾는다. </summary>
         private DamageReceiver FindClosestMonster(float range)
         {
             Collider[] hits = Physics.OverlapSphere(transform.position, range, _monsterLayer);
@@ -96,6 +102,7 @@ namespace AcelRPG.Character
             return closest;
         }
 
+        /// <summary> 지정 범위 내 모든 살아있는 몬스터를 찾는다. 범위 스킬용. </summary>
         private DamageReceiver[] FindMonstersInArea(float radius)
         {
             Collider[] hits = Physics.OverlapSphere(transform.position, radius, _monsterLayer);

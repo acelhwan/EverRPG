@@ -3,6 +3,7 @@ using AcelRPG.Character;
 
 namespace AcelRPG.UI.HUD
 {
+    /// <summary> 플레이어 상태바 UI. HP/MP/EXP 바와 레벨 텍스트를 갱신. </summary>
     public class PlayerStatusBar
     {
         private readonly VisualElement _hpFill;
@@ -22,6 +23,7 @@ namespace AcelRPG.UI.HUD
             _levelText = root.Q<Label>("level-text");
         }
 
+        /// <summary> CharacterStats 기반으로 HP/MP/EXP 바 길이와 텍스트를 업데이트. </summary>
         public void UpdateStats(CharacterStats stats, int currentExp, int requiredExp)
         {
             float hpPercent = (float)stats.CurrentHp / stats.MaxHp;

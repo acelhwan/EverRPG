@@ -3,6 +3,7 @@ using AcelRPG.Save;
 
 namespace AcelRPG.Services
 {
+    /// <summary> PlayerPrefs 기반 로컬 세이브 구현. JSON 직렬화하여 저장. </summary>
     public class LocalSaveService : ISaveService
     {
         private const string SaveKey = "AcelRPG_SaveData";

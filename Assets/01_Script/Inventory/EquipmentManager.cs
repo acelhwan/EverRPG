@@ -6,6 +6,7 @@ using AcelRPG.Services;
 
 namespace AcelRPG.Inventory
 {
+    /// <summary> 장비 관리자. 장비 장착/해제 시 스탯 재계산을 담당. </summary>
     public class EquipmentManager : MonoBehaviour
     {
         private IInventoryService _service;
@@ -19,6 +20,7 @@ namespace AcelRPG.Inventory
             _stats = stats;
         }
 
+        /// <summary> 아이템 장착. 성공 시 전체 장비 보너스 재계산. </summary>
         public bool Equip(ItemData item)
         {
             bool result = _service.Equip(item);
@@ -30,6 +32,7 @@ namespace AcelRPG.Inventory
             return result;
         }
 
+        /// <summary> 장비 해제. 가방에 공간 없으면 null 반환. </summary>
         public ItemData Unequip(EquipSlot slot)
         {
             var item = _service.Unequip(slot);
@@ -41,6 +44,7 @@ namespace AcelRPG.Inventory
             return item;
         }
 
+        // 모든 장비 슬롯의 보너스를 합산하여 CharacterStats에 반영
         private void RecalculateStats()
         {
             int totalAtk = 0, totalDef = 0, totalHp = 0, totalMp = 0;

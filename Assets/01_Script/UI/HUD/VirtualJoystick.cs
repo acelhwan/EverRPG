@@ -3,6 +3,7 @@ using UnityEngine.UIElements;
 
 namespace AcelRPG.UI.HUD
 {
+    /// <summary> 가상 조이스틱. 터치 드래그로 [-1,1] 범위의 2D 입력값을 생성. </summary>
     public class VirtualJoystick
     {
         private readonly VisualElement _area;
@@ -13,6 +14,7 @@ namespace AcelRPG.UI.HUD
         private bool _isDragging;
         private Vector2 _startPos;
 
+        // 현재 조이스틱 입력값. x=좌우, y=전후. PlayerController.SetMoveInput에 전달.
         public Vector2 Value { get; private set; }
 
         public VirtualJoystick(VisualElement area, VisualElement bg, VisualElement handle)

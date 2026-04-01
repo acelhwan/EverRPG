@@ -4,6 +4,7 @@ using AcelRPG.Data;
 
 namespace AcelRPG.UI.Quest
 {
+    /// <summary> NPC 대화 UI 컨트롤러. 퀘스트 수락/완료 대화 흐름을 관리. </summary>
     public class DialogueUIController : MonoBehaviour
     {
         [SerializeField] private UIDocument _document;
@@ -39,6 +40,7 @@ namespace AcelRPG.UI.Quest
             Hide();
         }
 
+        /// <summary> 퀘스트 수락 대화 표시. 대사 → 수락/거절 버튼 순서. </summary>
         public void ShowOffer(string npcName, QuestDialogue dialogue)
         {
             _npcName.text = npcName;
@@ -50,6 +52,7 @@ namespace AcelRPG.UI.Quest
             _root.style.display = DisplayStyle.Flex;
         }
 
+        /// <summary> 퀘스트 완료 대화 표시. 대사 → 완료 버튼 순서. </summary>
         public void ShowCompletion(string npcName, QuestDialogue dialogue)
         {
             _npcName.text = npcName;

@@ -2,6 +2,7 @@ using System.Collections.Generic;
 
 namespace AcelRPG.Save
 {
+    /// <summary> 전체 게임 세이브 데이터 구조. JSON 직렬화 대상. </summary>
     [System.Serializable]
     public class SaveData
     {
@@ -20,6 +21,7 @@ namespace AcelRPG.Save
         public string[] equippedSkillIds;
     }
 
+    /// <summary> 저장용 아이템 정보. itemId + 수량. </summary>
     [System.Serializable]
     public class SavedItem
     {
@@ -27,6 +29,7 @@ namespace AcelRPG.Save
         public int amount;
     }
 
+    /// <summary> 저장용 퀘스트 진행 정보. questId + 목표별 진행도. </summary>
     [System.Serializable]
     public class SavedQuestProgress
     {

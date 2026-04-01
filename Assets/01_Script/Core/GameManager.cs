@@ -5,6 +5,7 @@ using AcelRPG.Services;
 
 namespace AcelRPG.Core
 {
+    /// <summary> 게임 매니저. 서비스 등록, 플레이어 초기화를 담당하는 최상위 관리자. </summary>
     public class GameManager : MonoBehaviour
     {
         [Header("Player")]
@@ -24,6 +25,7 @@ namespace AcelRPG.Core
             InitializePlayer();
         }
 
+        // 모든 서비스(인벤토리/보상/퀘스트/세이브)를 ServiceLocator에 등록
         private void RegisterServices()
         {
             ServiceLocator.Reset();
@@ -37,6 +39,7 @@ namespace AcelRPG.Core
                 new LocalSaveService());
         }
 
+        // 선택된 직업으로 플레이어 스탯/스킬/컴포넌트 초기화
         private void InitializePlayer()
         {
             _playerStats = new CharacterStats(_selectedClass, level: 1);

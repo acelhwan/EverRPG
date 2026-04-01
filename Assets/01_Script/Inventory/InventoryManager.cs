@@ -5,6 +5,7 @@ using AcelRPG.Services;
 
 namespace AcelRPG.Inventory
 {
+    /// <summary> 인벤토리 매니저. IInventoryService의 MonoBehaviour 래퍼. UI 갱신 이벤트를 발생시킨다. </summary>
     public class InventoryManager : MonoBehaviour
     {
         public System.Action OnInventoryChanged;

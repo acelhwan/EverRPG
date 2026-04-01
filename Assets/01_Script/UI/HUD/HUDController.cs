@@ -4,6 +4,7 @@ using AcelRPG.Character;
 
 namespace AcelRPG.UI.HUD
 {
+    /// <summary> HUD 전체 컨트롤러. 조이스틱/액션버튼/상태바를 초기화하고 PlayerController/Combat에 연결. </summary>
     public class HUDController : MonoBehaviour
     {
         [SerializeField] private UIDocument _document;

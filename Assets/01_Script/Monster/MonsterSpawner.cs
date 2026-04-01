@@ -3,14 +3,17 @@ using AcelRPG.Data;
 
 namespace AcelRPG.Monster
 {
+    /// <summary> 몬스터 스포너. 지정된 몬스터를 최대 수량까지 스폰하고, 사망 시 리스폰 타이머 관리. </summary>
     public class MonsterSpawner : MonoBehaviour
     {
         [SerializeField] private MonsterData _monsterData;
+        // 동시 존재 최대 수
         [SerializeField] private int _maxCount = 3;
         [SerializeField] private Transform _player;
 
         private int _aliveCount;
         private float _respawnTimer;
+        // 리스폰 대기 중인 수
         private int _pendingRespawns;
 
         private void Start()

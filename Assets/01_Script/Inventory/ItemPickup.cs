@@ -5,6 +5,7 @@ using AcelRPG.Services;
 
 namespace AcelRPG.Inventory
 {
+    /// <summary> 필드 드롭 아이템 오브젝트. 플레이어 접근 시 자동 획득하여 인벤토리에 추가. </summary>
     public class ItemPickup : MonoBehaviour
     {
         [SerializeField] private float _pickupRange = 1.5f;
@@ -14,6 +15,7 @@ namespace AcelRPG.Inventory
         private int _amount;
         private Transform _player;
 
+        /// <summary> 드롭 아이템 초기화. MonsterSpawner에서 사망 시 생성하여 호출. </summary>
         public void Initialize(ItemData item, int amount, Transform player)
         {
             _item = item;
@@ -31,6 +33,7 @@ namespace AcelRPG.Inventory
                 Pickup();
         }
 
+        /// <summary> 아이템 획득 실행. 인벤토리에 추가 성공 시 오브젝트 파괴. </summary>
         public void Pickup()
         {
             var inventory = ServiceLocator.Get<IInventoryService>();

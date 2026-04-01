@@ -4,6 +4,7 @@ using AcelRPG.Data;
 
 namespace AcelRPG.Services
 {
+    /// <summary> 로컬 인벤토리 서비스 구현. MVP용. 메모리에서 인벤토리를 관리한다. </summary>
     public class LocalInventoryService : IInventoryService
     {
         private readonly List<InventorySlot> _slots = new();

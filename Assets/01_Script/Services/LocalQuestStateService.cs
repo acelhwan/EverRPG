@@ -4,6 +4,7 @@ using AcelRPG.Data;
 
 namespace AcelRPG.Services
 {
+    /// <summary> 로컬 퀘스트 상태 서비스 구현. MVP용. 메모리에서 퀘스트 진행 상태 관리. </summary>
     public class LocalQuestStateService : IQuestStateService
     {
         private readonly Dictionary<string, QuestProgress> _active = new();
