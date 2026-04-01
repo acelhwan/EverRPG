@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement name="dialogue-root" class="dialogue-root">
+        <ui:VisualElement class="dialogue-box">
+            <ui:Label name="npc-name" class="npc-name" text="NPC"/>
+            <ui:Label name="dialogue-text" class="dialogue-text" text="..."/>
+            <ui:VisualElement class="dialogue-buttons">
+                <ui:Button name="btn-accept" class="dialogue-btn accept" text="수락"/>
+                <ui:Button name="btn-decline" class="dialogue-btn decline" text="거절"/>
+                <ui:Button name="btn-next" class="dialogue-btn next" text="다음"/>
+                <ui:Button name="btn-complete" class="dialogue-btn accept" text="완료"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

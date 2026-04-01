@@ -1,0 +1,161 @@
+.hud-root {
+    flex-grow: 1;
+    position: absolute;
+    left: 0; right: 0; top: 0; bottom: 0;
+}
+
+.status-panel {
+    position: absolute;
+    left: 15px; top: 10px;
+    width: 200px;
+}
+
+.bar {
+    height: 14px;
+    background-color: rgba(50, 50, 50, 0.8);
+    border-radius: 7px;
+    margin-bottom: 3px;
+    overflow: hidden;
+    position: relative;
+}
+
+.bar-fill {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 100%;
+    border-radius: 7px;
+}
+
+.hp-fill { background-color: #e74c3c; }
+.mp-fill { background-color: #3498db; }
+.exp-fill { background-color: #f1c40f; }
+.exp-bar { height: 6px; }
+
+.bar-text {
+    position: absolute;
+    left: 0; right: 0; top: 0; bottom: 0;
+    -unity-text-align: middle-center;
+    font-size: 9px;
+    color: white;
+}
+
+.level-text {
+    font-size: 14px;
+    color: #f1c40f;
+    -unity-font-style: bold;
+    margin-top: 2px;
+}
+
+.quest-tracker {
+    position: absolute;
+    right: 15px; top: 10px;
+    width: 150px;
+    background-color: rgba(0, 0, 0, 0.5);
+    border-radius: 5px;
+    padding: 8px;
+}
+
+.quest-name { font-size: 10px; color: #f1c40f; }
+.quest-progress { font-size: 9px; color: #aaa; margin-top: 4px; }
+
+.target-panel {
+    position: absolute;
+    left: 220px; top: 10px;
+    width: 150px;
+    display: none;
+}
+
+.target-name { font-size: 10px; color: white; margin-bottom: 2px; }
+.target-hp-bar { height: 12px; }
+
+.joystick-area {
+    position: absolute;
+    left: 30px; bottom: 30px;
+    width: 120px; height: 120px;
+}
+
+.joystick-bg {
+    width: 100%; height: 100%;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-width: 2px;
+    border-color: rgba(255, 255, 255, 0.3);
+    border-radius: 60px;
+    align-items: center;
+    justify-content: center;
+}
+
+.joystick-handle {
+    width: 40px; height: 40px;
+    background-color: rgba(255, 255, 255, 0.3);
+    border-width: 2px;
+    border-color: rgba(255, 255, 255, 0.5);
+    border-radius: 20px;
+}
+
+.action-area {
+    position: absolute;
+    right: 20px; bottom: 20px;
+    width: 200px; height: 200px;
+}
+
+.attack-btn {
+    position: absolute;
+    right: 0; bottom: 10px;
+    width: 70px; height: 70px;
+    border-radius: 35px;
+    background-color: rgba(231, 76, 60, 0.3);
+    border-width: 2px;
+    border-color: #e74c3c;
+    color: white;
+    font-size: 14px;
+    -unity-font-style: bold;
+}
+
+.jump-btn {
+    position: absolute;
+    right: 80px; bottom: 10px;
+    width: 50px; height: 50px;
+    border-radius: 25px;
+    background-color: rgba(255, 255, 255, 0.15);
+    border-width: 2px;
+    border-color: rgba(255, 255, 255, 0.4);
+    color: white;
+    font-size: 10px;
+}
+
+.skill-btn {
+    position: absolute;
+    width: 50px; height: 50px;
+    border-radius: 25px;
+    border-width: 2px;
+    color: white;
+    font-size: 12px;
+}
+
+.skill-q { right: 90px; bottom: 70px; background-color: rgba(52, 152, 219, 0.3); border-color: #3498db; }
+.skill-w { right: 60px; bottom: 120px; background-color: rgba(155, 89, 182, 0.3); border-color: #9b59b6; }
+.skill-e { right: 0; bottom: 120px; background-color: rgba(46, 204, 113, 0.3); border-color: #2ecc71; }
+.skill-r { right: 140px; bottom: 50px; background-color: rgba(241, 196, 15, 0.3); border-color: #f1c40f; }
+
+.potion-btn {
+    position: absolute;
+    right: 150px; bottom: 10px;
+    width: 40px; height: 40px;
+    border-radius: 5px;
+    background-color: rgba(241, 196, 15, 0.2);
+    border-width: 1px;
+    border-color: #f1c40f;
+    color: #f1c40f;
+    font-size: 9px;
+}
+
+.menu-btn {
+    position: absolute;
+    right: 15px; top: 60px;
+    width: 50px; height: 25px;
+    border-radius: 4px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-width: 0;
+    color: #aaa;
+    font-size: 10px;
+}

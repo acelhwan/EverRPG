@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement name="inventory-root" class="panel-root">
+        <ui:Label class="panel-title" text="인벤토리"/>
+        <ui:VisualElement class="tab-bar">
+            <ui:Button name="tab-all" class="tab active" text="전체"/>
+            <ui:Button name="tab-equip" class="tab" text="장비"/>
+            <ui:Button name="tab-consume" class="tab" text="소비"/>
+            <ui:Button name="tab-quest" class="tab" text="퀘스트"/>
+            <ui:Button name="tab-material" class="tab" text="재료"/>
+        </ui:VisualElement>
+        <ui:VisualElement class="inventory-body">
+            <ui:VisualElement name="equip-panel" class="equip-panel">
+                <ui:Label class="section-title" text="장착 장비"/>
+                <ui:VisualElement name="slot-weapon" class="equip-slot"/>
+                <ui:VisualElement name="slot-helmet" class="equip-slot"/>
+                <ui:VisualElement name="slot-chest" class="equip-slot"/>
+                <ui:VisualElement name="slot-pants" class="equip-slot"/>
+                <ui:VisualElement name="slot-gloves" class="equip-slot"/>
+                <ui:VisualElement name="slot-boots" class="equip-slot"/>
+                <ui:VisualElement name="slot-accessory" class="equip-slot"/>
+                <ui:Label name="stats-text" class="stats-text" text="ATK: 0 DEF: 0"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="bag-panel" class="bag-panel">
+                <ui:Label name="bag-count" class="bag-count" text="0/50"/>
+                <ui:ScrollView name="bag-grid" class="bag-grid"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:Button name="btn-close" class="close-btn" text="X"/>
+    </ui:VisualElement>
+</ui:UXML>

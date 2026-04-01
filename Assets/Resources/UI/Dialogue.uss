@@ -1,0 +1,35 @@
+.dialogue-root {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 30%;
+    justify-content: flex-end;
+}
+
+.dialogue-box {
+    background-color: rgba(20, 20, 40, 0.95);
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    border-width: 1px;
+    border-color: #555;
+    padding: 15px;
+    margin: 0 10px;
+}
+
+.npc-name { font-size: 14px; color: #f1c40f; -unity-font-style: bold; margin-bottom: 8px; }
+
+.dialogue-text { font-size: 12px; color: #ddd; white-space: normal; margin-bottom: 12px; }
+
+.dialogue-buttons { flex-direction: row; justify-content: flex-end; }
+
+.dialogue-btn {
+    height: 30px;
+    padding: 0 20px;
+    border-radius: 5px;
+    border-width: 0;
+    margin-left: 8px;
+    font-size: 11px;
+}
+
+.accept { background-color: #2ecc71; color: white; }
+.decline { background-color: #555; color: #aaa; }
+.next { background-color: #3498db; color: white; }

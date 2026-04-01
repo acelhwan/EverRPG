@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement name="hud-root" class="hud-root">
+        <ui:VisualElement name="status-panel" class="status-panel">
+            <ui:VisualElement name="hp-bar" class="bar hp-bar">
+                <ui:VisualElement name="hp-fill" class="bar-fill hp-fill"/>
+                <ui:Label name="hp-text" class="bar-text" text="HP 1000/1000"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="mp-bar" class="bar mp-bar">
+                <ui:VisualElement name="mp-fill" class="bar-fill mp-fill"/>
+                <ui:Label name="mp-text" class="bar-text" text="MP 100/100"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="exp-bar" class="bar exp-bar">
+                <ui:VisualElement name="exp-fill" class="bar-fill exp-fill"/>
+            </ui:VisualElement>
+            <ui:Label name="level-text" class="level-text" text="Lv.1"/>
+        </ui:VisualElement>
+        <ui:VisualElement name="quest-tracker" class="quest-tracker">
+            <ui:Label name="quest-name" class="quest-name" text=""/>
+            <ui:Label name="quest-progress" class="quest-progress" text=""/>
+        </ui:VisualElement>
+        <ui:VisualElement name="target-panel" class="target-panel">
+            <ui:Label name="target-name" class="target-name" text=""/>
+            <ui:VisualElement name="target-hp-bar" class="bar target-hp-bar">
+                <ui:VisualElement name="target-hp-fill" class="bar-fill hp-fill"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="joystick-area" class="joystick-area">
+            <ui:VisualElement name="joystick-bg" class="joystick-bg">
+                <ui:VisualElement name="joystick-handle" class="joystick-handle"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="action-area" class="action-area">
+            <ui:Button name="btn-skill-0" class="skill-btn skill-q" text="Q"/>
+            <ui:Button name="btn-skill-1" class="skill-btn skill-w" text="W"/>
+            <ui:Button name="btn-skill-2" class="skill-btn skill-e" text="E"/>
+            <ui:Button name="btn-skill-3" class="skill-btn skill-r" text="R"/>
+            <ui:Button name="btn-attack" class="attack-btn" text="ATK"/>
+            <ui:Button name="btn-jump" class="jump-btn" text="JUMP"/>
+            <ui:Button name="btn-potion" class="potion-btn" text="POT"/>
+        </ui:VisualElement>
+        <ui:Button name="btn-menu" class="menu-btn" text="MENU"/>
+    </ui:VisualElement>
+</ui:UXML>

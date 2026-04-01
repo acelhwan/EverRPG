@@ -1,0 +1,12 @@
+.quest-list { flex-grow: 1; }
+
+.quest-entry {
+    background-color: rgba(40, 40, 60, 0.8);
+    border-radius: 5px;
+    padding: 10px;
+    margin-bottom: 6px;
+}
+
+.quest-entry-name { font-size: 12px; color: #f1c40f; -unity-font-style: bold; }
+.quest-entry-desc { font-size: 10px; color: #aaa; margin-top: 4px; }
+.quest-entry-progress { font-size: 10px; color: #2ecc71; margin-top: 4px; }
