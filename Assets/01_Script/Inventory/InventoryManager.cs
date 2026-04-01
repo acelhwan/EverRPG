@@ -17,21 +17,21 @@ namespace AcelRPG.Inventory
             _service = ServiceLocator.Get<IInventoryService>();
         }
 
-        public bool AddItem(ItemData item, int amount = 1)
+        public bool AddItem(ItemInstance item)
         {
-            bool result = _service.AddItem(item, amount);
+            bool result = _service.AddItem(item);
             if (result) OnInventoryChanged?.Invoke();
             return result;
         }
 
-        public bool RemoveItem(ItemData item, int amount = 1)
+        public bool RemoveItem(ItemInstance item, int amount = 1)
         {
             bool result = _service.RemoveItem(item, amount);
             if (result) OnInventoryChanged?.Invoke();
             return result;
         }
 
-        public bool UseItem(ItemData item)
+        public bool UseItem(ItemInstance item)
         {
             bool result = _service.UseItem(item);
             if (result) OnInventoryChanged?.Invoke();

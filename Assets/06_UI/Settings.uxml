@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement name="settings-root" class="panel-root">
+        <ui:Label class="panel-title" text="설정"/>
+        <ui:VisualElement class="settings-body">
+            <ui:VisualElement class="setting-row">
+                <ui:Label text="BGM" class="setting-label"/>
+                <ui:Slider name="slider-bgm" low-value="0" high-value="1" value="1" class="setting-slider"/>
+            </ui:VisualElement>
+            <ui:VisualElement class="setting-row">
+                <ui:Label text="효과음" class="setting-label"/>
+                <ui:Slider name="slider-sfx" low-value="0" high-value="1" value="1" class="setting-slider"/>
+            </ui:VisualElement>
+            <ui:VisualElement class="setting-row">
+                <ui:Label text="그래픽" class="setting-label"/>
+                <ui:DropdownField name="dropdown-quality" class="setting-dropdown" choices="낮음,보통,높음" index="1"/>
+            </ui:VisualElement>
+            <ui:Button name="btn-logout" class="logout-btn" text="로그아웃"/>
+        </ui:VisualElement>
+        <ui:Button name="btn-close" class="close-btn" text="X"/>
+    </ui:VisualElement>
+</ui:UXML>

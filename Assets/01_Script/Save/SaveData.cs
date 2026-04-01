@@ -18,7 +18,8 @@ namespace AcelRPG.Save
         public float[] position;
 
         public List<SavedItem> inventoryItems;
-        public Dictionary<string, string> equippedItems;
+        /// <summary> 장착 장비 목록. 슬롯 이름 + 아이템 ID. </summary>
+        public List<SavedEquipment> equippedItems;
         public List<string> completedQuests;
         public List<SavedQuestProgress> activeQuests;
         public string[] equippedSkillIds;
@@ -38,5 +39,13 @@ namespace AcelRPG.Save
     {
         public string questId;
         public int[] objectiveProgress;
+    }
+
+    /// <summary> 저장용 장착 장비 정보. 슬롯 이름과 아이템 고유 ID. </summary>
+    [System.Serializable]
+    public class SavedEquipment
+    {
+        public string slotName;
+        public string itemId;
     }
 }

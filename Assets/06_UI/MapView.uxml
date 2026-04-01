@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement name="map-root" class="panel-root">
+        <ui:Label class="panel-title" text="지도"/>
+        <ui:VisualElement class="map-body">
+            <ui:Label name="current-map" class="current-map" text="현재 위치: "/>
+            <ui:ScrollView name="map-list" class="map-list"/>
+        </ui:VisualElement>
+        <ui:Button name="btn-close" class="close-btn" text="X"/>
+    </ui:VisualElement>
+</ui:UXML>

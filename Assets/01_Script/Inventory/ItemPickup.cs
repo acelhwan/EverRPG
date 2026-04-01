@@ -37,7 +37,8 @@ namespace AcelRPG.Inventory
         public void Pickup()
         {
             var inventory = ServiceLocator.Get<IInventoryService>();
-            if (inventory.AddItem(_item, _amount))
+            var instance = ItemInstance.CreateSimple(_item, _amount);
+            if (inventory.AddItem(instance))
             {
                 Destroy(gameObject);
             }

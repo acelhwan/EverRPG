@@ -1,0 +1,26 @@
+.map-body { flex-grow: 1; padding: 10px; }
+
+.current-map { font-size: 14px; color: #f1c40f; margin-bottom: 15px; }
+
+.map-list { flex-grow: 1; }
+
+.map-entry {
+    flex-direction: row;
+    background-color: rgba(40, 40, 60, 0.8);
+    border-radius: 5px;
+    padding: 10px;
+    margin-bottom: 6px;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.map-entry-name { font-size: 13px; color: white; }
+
+.map-entry-btn {
+    width: 60px; height: 28px;
+    border-radius: 4px;
+    background-color: #3498db;
+    border-width: 0;
+    color: white;
+    font-size: 10px;
+}

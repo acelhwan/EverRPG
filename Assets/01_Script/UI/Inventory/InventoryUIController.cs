@@ -62,21 +62,21 @@ namespace AcelRPG.UI.Inventory
 
             foreach (var slot in items)
             {
-                if (_currentFilter.HasValue && slot.Item.itemType != _currentFilter.Value)
+                if (_currentFilter.HasValue && slot.Data.itemType != _currentFilter.Value)
                     continue;
 
                 var element = new VisualElement();
                 element.AddToClassList("bag-slot");
 
-                if (slot.Item.icon != null)
+                if (slot.Data.icon != null)
                 {
                     var icon = new VisualElement();
-                    icon.style.backgroundImage = new StyleBackground(slot.Item.icon);
+                    icon.style.backgroundImage = new StyleBackground(slot.Data.icon);
                     icon.style.flexGrow = 1;
                     element.Add(icon);
                 }
 
-                if (slot.Item.stackable && slot.Amount > 1)
+                if (slot.Data.stackable && slot.Amount > 1)
                 {
                     var amountLabel = new Label($"x{slot.Amount}");
                     amountLabel.style.fontSize = 8;
@@ -87,7 +87,7 @@ namespace AcelRPG.UI.Inventory
                     element.Add(amountLabel);
                 }
 
-                element.style.borderLeftColor = GetGradeColor(slot.Item.grade);
+                element.style.borderLeftColor = GetGradeColor(slot.Data.grade);
                 element.style.borderLeftWidth = 2;
 
                 _bagGrid.Add(element);

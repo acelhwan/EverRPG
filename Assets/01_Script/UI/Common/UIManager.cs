@@ -1,53 +1,91 @@
 using UnityEngine;
 using AcelRPG.UI.Inventory;
 using AcelRPG.UI.Quest;
+using AcelRPG.UI.Character;
+using AcelRPG.UI.Skill;
+using AcelRPG.UI.Map;
+using AcelRPG.UI.Settings;
 
 namespace AcelRPG.UI.Common
 {
-    /// <summary> UI 매니저. 인게임 패널(인벤토리/퀘스트/대화) 전환을 관리. </summary>
+    /// <summary> UI 매니저. 인게임 패널 6종의 열기/닫기를 관리. </summary>
     public class UIManager : MonoBehaviour
     {
         [SerializeField] private InventoryUIController _inventoryUI;
         [SerializeField] private QuestLogUIController _questLogUI;
         [SerializeField] private DialogueUIController _dialogueUI;
+        [SerializeField] private CharacterWindowController _characterUI;
+        [SerializeField] private SkillManageUIController _skillUI;
+        [SerializeField] private MapUIController _mapUI;
+        [SerializeField] private SettingsUIController _settingsUI;
 
         private bool _isAnyPanelOpen;
 
         public bool IsAnyPanelOpen => _isAnyPanelOpen;
 
-        /// <summary> 인벤토리 창 열기/닫기 토글. </summary>
+        /// <summary> 캐릭터 창 토글. </summary>
+        public void ToggleCharacter()
+        {
+            if (_isAnyPanelOpen) { CloseAll(); return; }
+            // CharacterWindowController.Show는 파라미터가 필요하므로 외부에서 호출
+            _isAnyPanelOpen = true;
+        }
+
+        /// <summary> 인벤토리 창 토글. </summary>
         public void ToggleInventory()
         {
-            if (_isAnyPanelOpen)
-            {
-                CloseAll();
-                return;
-            }
+            if (_isAnyPanelOpen) { CloseAll(); return; }
             _inventoryUI.Show();
             _isAnyPanelOpen = true;
         }
 
-        /// <summary> 퀘스트 로그 창 열기/닫기 토글. </summary>
+        /// <summary> 스킬 관리 창 토글. </summary>
+        public void ToggleSkill()
+        {
+            if (_isAnyPanelOpen) { CloseAll(); return; }
+            _skillUI.Show();
+            _isAnyPanelOpen = true;
+        }
+
+        /// <summary> 퀘스트 로그 창 토글. </summary>
         public void ToggleQuestLog()
         {
-            if (_isAnyPanelOpen)
-            {
-                CloseAll();
-                return;
-            }
+            if (_isAnyPanelOpen) { CloseAll(); return; }
             _questLogUI.Show();
+            _isAnyPanelOpen = true;
+        }
+
+        /// <summary> 지도 창 토글. </summary>
+        public void ToggleMap()
+        {
+            if (_isAnyPanelOpen) { CloseAll(); return; }
+            _mapUI.Show();
+            _isAnyPanelOpen = true;
+        }
+
+        /// <summary> 설정 창 토글. </summary>
+        public void ToggleSettings()
+        {
+            if (_isAnyPanelOpen) { CloseAll(); return; }
+            _settingsUI.Show();
             _isAnyPanelOpen = true;
         }
 
         /// <summary> 열려있는 모든 패널을 닫는다. </summary>
         public void CloseAll()
         {
-            _inventoryUI.Hide();
-            _questLogUI.Hide();
-            _dialogueUI.Hide();
+            _inventoryUI?.Hide();
+            _questLogUI?.Hide();
+            _dialogueUI?.Hide();
+            _characterUI?.Hide();
+            _skillUI?.Hide();
+            _mapUI?.Hide();
+            _settingsUI?.Hide();
             _isAnyPanelOpen = false;
         }
 
         public DialogueUIController GetDialogueUI() => _dialogueUI;
+        public CharacterWindowController GetCharacterUI() => _characterUI;
+        public SkillManageUIController GetSkillUI() => _skillUI;
     }
 }

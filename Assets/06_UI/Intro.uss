@@ -1,0 +1,60 @@
+.intro-root {
+    flex-grow: 1;
+    align-items: center;
+    justify-content: center;
+    background-color: #1a1a2e;
+}
+
+.game-title {
+    font-size: 36px;
+    color: #f1c40f;
+    -unity-font-style: bold;
+    margin-bottom: 40px;
+}
+
+.intro-panel {
+    width: 300px;
+    background-color: rgba(30, 30, 50, 0.95);
+    border-radius: 10px;
+    padding: 20px;
+    align-items: center;
+}
+
+.intro-subtitle {
+    font-size: 14px;
+    color: #ccc;
+    margin-bottom: 20px;
+}
+
+.intro-btn {
+    width: 200px;
+    height: 40px;
+    border-radius: 5px;
+    border-width: 0;
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+.primary { background-color: #3498db; color: white; }
+
+.class-selection {
+    flex-direction: row;
+    margin: 10px 0;
+}
+
+.class-btn {
+    width: 80px; height: 80px;
+    background-color: rgba(40, 40, 60, 0.8);
+    border-radius: 8px;
+    border-width: 2px;
+    border-color: #555;
+    margin: 0 5px;
+    align-items: center;
+    justify-content: center;
+}
+
+.class-btn.selected { border-color: #f1c40f; }
+
+.class-btn-name { font-size: 10px; color: white; }
+
+.select-info { font-size: 12px; color: #aaa; margin-bottom: 15px; }

@@ -18,6 +18,7 @@ namespace AcelRPG.Monster
         private CharacterStats _stats;
         private Transform _player;
         private Vector3 _spawnPosition;
+        private ClassData _classProxy;
         private float _attackTimer;
         private float _patrolTimer;
         private Vector3 _patrolTarget;
@@ -41,12 +42,12 @@ namespace AcelRPG.Monster
             _player = player;
             _spawnPosition = transform.position;
 
-            var classProxy = ScriptableObject.CreateInstance<ClassData>();
-            classProxy.baseHp = data.maxHp;
-            classProxy.baseMp = 0;
-            classProxy.baseAtk = data.atk;
-            classProxy.baseDef = data.def;
-            _stats = new CharacterStats(classProxy, 1);
+            _classProxy = ScriptableObject.CreateInstance<ClassData>();
+            _classProxy.baseHp = data.maxHp;
+            _classProxy.baseMp = 0;
+            _classProxy.baseAtk = data.atk;
+            _classProxy.baseDef = data.def;
+            _stats = new CharacterStats(_classProxy, 1);
 
             _damageReceiver.Initialize(_stats);
             _damageReceiver.OnDeath += HandleDeath;
@@ -169,6 +170,12 @@ namespace AcelRPG.Monster
         {
             Vector2 random = Random.insideUnitCircle * _data.patrolRadius;
             _patrolTarget = _spawnPosition + new Vector3(random.x, 0, random.y);
+        }
+
+        private void OnDestroy()
+        {
+            if (_classProxy != null)
+                Destroy(_classProxy);
         }
 
         private void FacePlayer()

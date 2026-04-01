@@ -1,5 +1,8 @@
 using UnityEngine;
+using AcelRPG.Core;
 using AcelRPG.Data;
+using AcelRPG.Services;
+using AcelRPG.Inventory;
 
 namespace AcelRPG.Monster
 {
@@ -55,7 +58,39 @@ namespace AcelRPG.Monster
         {
             _aliveCount--;
             _pendingRespawns++;
+
+            // 보상 처리
+            var rewardService = ServiceLocator.Get<IRewardService>();
+            var result = rewardService.ProcessMonsterKill(_monsterData);
+
+            // 드롭 아이템을 바닥에 스폰
+            if (result.Items != null)
+            {
+                foreach (var item in result.Items)
+                {
+                    SpawnDropItem(monster.transform.position, item);
+                }
+            }
+
             Destroy(monster.gameObject, 3f);
+        }
+
+        private void SpawnDropItem(Vector3 position, ItemInstance item)
+        {
+            // 간단한 드롭 오브젝트 생성 (큐브 임시 사용)
+            var dropObj = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+            dropObj.transform.position = position + new Vector3(
+                Random.Range(-0.5f, 0.5f), 0.5f, Random.Range(-0.5f, 0.5f));
+            dropObj.transform.localScale = Vector3.one * 0.3f;
+            dropObj.name = $"Drop_{item.Data.displayName}";
+
+            // Collider를 trigger로 변경
+            var collider = dropObj.GetComponent<Collider>();
+            if (collider != null) collider.isTrigger = true;
+
+            // ItemPickup 컴포넌트 추가
+            var pickup = dropObj.AddComponent<ItemPickup>();
+            pickup.Initialize(item.Data, item.Amount, _player);
         }
     }
 }

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement name="character-root" class="panel-root">
+        <ui:Label class="panel-title" text="캐릭터"/>
+        <ui:VisualElement class="char-body">
+            <ui:VisualElement class="char-info">
+                <ui:Label name="char-name" class="char-name" text="캐릭터명"/>
+                <ui:Label name="char-class" class="char-class" text="전사"/>
+                <ui:Label name="char-level" class="char-level" text="Lv.1"/>
+                <ui:VisualElement name="exp-bar" class="bar exp-bar">
+                    <ui:VisualElement name="exp-fill" class="bar-fill exp-fill"/>
+                    <ui:Label name="exp-text" class="bar-text" text="EXP 0/100"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="stat-panel">
+                <ui:Label class="section-title" text="스탯"/>
+                <ui:Label name="stat-hp" class="stat-row" text="HP: 500"/>
+                <ui:Label name="stat-mp" class="stat-row" text="MP: 100"/>
+                <ui:Label name="stat-atk" class="stat-row" text="ATK: 30"/>
+                <ui:Label name="stat-def" class="stat-row" text="DEF: 20"/>
+                <ui:Label name="stat-eple" class="stat-row eple" text="에플: 0"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:Button name="btn-close" class="close-btn" text="X"/>
+    </ui:VisualElement>
+</ui:UXML>

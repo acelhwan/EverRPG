@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement name="intro-root" class="intro-root">
+        <ui:Label class="game-title" text="AcelRPG"/>
+
+        <ui:VisualElement name="login-panel" class="intro-panel">
+            <ui:Label class="intro-subtitle" text="게임에 오신 것을 환영합니다"/>
+            <ui:Button name="btn-guest-login" class="intro-btn primary" text="게스트 로그인"/>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="create-panel" class="intro-panel" style="display:none;">
+            <ui:Label class="intro-subtitle" text="캐릭터 생성"/>
+            <ui:TextField name="input-name" label="이름" max-length="12"/>
+            <ui:VisualElement name="class-selection" class="class-selection"/>
+            <ui:Button name="btn-create" class="intro-btn primary" text="생성"/>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="select-panel" class="intro-panel" style="display:none;">
+            <ui:Label class="intro-subtitle" text="캐릭터 선택"/>
+            <ui:Label name="select-info" class="select-info" text=""/>
+            <ui:Button name="btn-start" class="intro-btn primary" text="게임 시작"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

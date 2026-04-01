@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement name="skill-root" class="panel-root">
+        <ui:Label class="panel-title" text="스킬"/>
+        <ui:VisualElement class="skill-body">
+            <ui:VisualElement class="equipped-skills">
+                <ui:Label class="section-title" text="장착 스킬 (4슬롯)"/>
+                <ui:VisualElement class="slot-row">
+                    <ui:VisualElement name="slot-0" class="skill-slot"/>
+                    <ui:VisualElement name="slot-1" class="skill-slot"/>
+                    <ui:VisualElement name="slot-2" class="skill-slot"/>
+                    <ui:VisualElement name="slot-3" class="skill-slot"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="all-skills">
+                <ui:Label class="section-title" text="보유 스킬"/>
+                <ui:ScrollView name="skill-list" class="skill-list"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:Button name="btn-close" class="close-btn" text="X"/>
+    </ui:VisualElement>
+</ui:UXML>
