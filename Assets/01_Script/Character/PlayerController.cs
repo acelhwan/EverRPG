@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace AcelRPG.Character
+namespace EverRPG.Character
 {
     /// <summary> 플레이어 이동 제어. 가상 조이스틱 입력을 받아 카메라 기준 방향으로 이동. </summary>
     [RequireComponent(typeof(CharacterController))]
@@ -12,6 +12,10 @@ namespace AcelRPG.Character
         [SerializeField] private float _rotationSpeed = 10f;
         [SerializeField] private float _gravity = -20f;
         [SerializeField] private float _jumpHeight = 2f;
+
+        [Header("Sprite")]
+        /// <summary> 스프라이트 방향 컨트롤러 (2D 캐릭터용) </summary>
+        [SerializeField] private SpriteDirectionController _spriteDirection;
 
         private CharacterController _controller;
         private Transform _cameraTransform;
@@ -91,6 +95,15 @@ namespace AcelRPG.Character
 
             move = move * _moveSpeed + Vector3.up * _verticalVelocity;
             _controller.Move(move * Time.deltaTime);
+
+            // 스프라이트 방향 업데이트
+            if (_spriteDirection != null)
+            {
+                if (_moveInput.sqrMagnitude > 0.01f)
+                    _spriteDirection.UpdateDirection(_moveInput);
+                else
+                    _spriteDirection.SetIdle();
+            }
         }
     }
 }
