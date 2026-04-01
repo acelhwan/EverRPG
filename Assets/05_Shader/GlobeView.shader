@@ -93,12 +93,15 @@ Shader "AcelRPG/GlobeView"
 
             ZWrite On
             ZTest LEqual
+            ColorMask 0
 
             HLSLPROGRAM
             #pragma vertex ShadowVert
             #pragma fragment ShadowFrag
 
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Shadows.hlsl"
 
             struct Attributes
             {
@@ -118,16 +121,16 @@ Shader "AcelRPG/GlobeView"
                 Varyings output;
                 float3 worldPos = TransformObjectToWorld(input.positionOS.xyz);
                 float3 worldNormal = TransformObjectToWorldNormal(input.normalOS);
-                float4 clipPos = TransformWorldToHClip(
-                    ApplyShadowBias(worldPos, worldNormal, _LightDirection));
+
+                worldPos = ApplyShadowBias(worldPos, worldNormal, _LightDirection);
+                output.positionCS = TransformWorldToHClip(worldPos);
 
                 #if UNITY_REVERSED_Z
-                    clipPos.z = min(clipPos.z, UNITY_NEAR_CLIP_VALUE);
+                    output.positionCS.z = min(output.positionCS.z, UNITY_NEAR_CLIP_VALUE);
                 #else
-                    clipPos.z = max(clipPos.z, UNITY_NEAR_CLIP_VALUE);
+                    output.positionCS.z = max(output.positionCS.z, UNITY_NEAR_CLIP_VALUE);
                 #endif
 
-                output.positionCS = clipPos;
                 return output;
             }
 
