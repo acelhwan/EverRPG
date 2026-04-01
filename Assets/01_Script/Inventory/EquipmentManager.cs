@@ -21,7 +21,7 @@ namespace AcelRPG.Inventory
         }
 
         /// <summary> 아이템 장착. 성공 시 전체 장비 보너스 재계산. </summary>
-        public bool Equip(ItemData item)
+        public bool Equip(ItemInstance item)
         {
             bool result = _service.Equip(item);
             if (result)
@@ -33,7 +33,7 @@ namespace AcelRPG.Inventory
         }
 
         /// <summary> 장비 해제. 가방에 공간 없으면 null 반환. </summary>
-        public ItemData Unequip(EquipSlot slot)
+        public ItemInstance Unequip(EquipSlot slot)
         {
             var item = _service.Unequip(slot);
             if (item != null)
@@ -53,10 +53,11 @@ namespace AcelRPG.Inventory
                 if (slot == EquipSlot.None) continue;
                 var equipped = _service.GetEquipped(slot);
                 if (equipped == null) continue;
-                totalAtk += equipped.bonusAtk;
-                totalDef += equipped.bonusDef;
-                totalHp += equipped.bonusHp;
-                totalMp += equipped.bonusMp;
+                // 기본 스탯 + 랜덤 보너스 합산
+                totalAtk += equipped.TotalAtk;
+                totalDef += equipped.TotalDef;
+                totalHp += equipped.TotalHp;
+                totalMp += equipped.TotalMp;
             }
             _stats.SetEquipmentBonus(totalAtk, totalDef, totalHp, totalMp);
         }

@@ -9,20 +9,24 @@ namespace AcelRPG.Services
         public RewardResult ProcessMonsterKill(MonsterData monster)
         {
             var inventory = ServiceLocator.Get<IInventoryService>();
-            var droppedItems = monster.dropTable != null
-                ? monster.dropTable.Roll()
-                : System.Array.Empty<(ItemData, int)>();
 
-            foreach (var (item, amount) in droppedItems)
-                inventory.AddItem(item, amount);
+            // 드롭 테이블 굴림
+            DropResult dropResult = null;
+            if (monster.dropTable != null)
+                dropResult = monster.dropTable.Roll();
 
-            int gold = UnityEngine.Random.Range(monster.minGold, monster.maxGold + 1);
+            // 에플 지급
+            int eple = dropResult?.Eple ?? 0;
+            if (eple > 0)
+                inventory.AddEple(eple);
 
+            // 아이템 드롭 (바닥에 떨어뜨리는 것은 Spawner에서 처리)
             return new RewardResult
             {
+                Eple = eple,
                 Exp = monster.expReward,
-                Gold = gold,
-                Items = droppedItems
+                Gold = 0,
+                Items = dropResult?.Items ?? new System.Collections.Generic.List<ItemInstance>()
             };
         }
 
@@ -31,17 +35,26 @@ namespace AcelRPG.Services
             var inventory = ServiceLocator.Get<IInventoryService>();
             var reward = quest.reward;
 
+            var items = new System.Collections.Generic.List<ItemInstance>();
             if (reward.items != null)
             {
-                foreach (var item in reward.items)
-                    inventory.AddItem(item);
+                foreach (var itemData in reward.items)
+                {
+                    var instance = ItemInstance.CreateSimple(itemData);
+                    inventory.AddItem(instance);
+                    items.Add(instance);
+                }
             }
+
+            if (reward.gold > 0)
+                inventory.AddEple(reward.gold);
 
             return new RewardResult
             {
+                Eple = reward.gold,
                 Exp = reward.exp,
-                Gold = reward.gold,
-                Items = null
+                Gold = 0,
+                Items = items
             };
         }
     }

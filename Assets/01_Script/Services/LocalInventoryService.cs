@@ -7,68 +7,86 @@ namespace AcelRPG.Services
     /// <summary> 로컬 인벤토리 서비스 구현. MVP용. 메모리에서 인벤토리를 관리한다. </summary>
     public class LocalInventoryService : IInventoryService
     {
-        private readonly List<InventorySlot> _slots = new();
-        private readonly Dictionary<EquipSlot, ItemData> _equipped = new();
+        private readonly List<ItemInstance> _items = new();
+        private readonly Dictionary<EquipSlot, ItemInstance> _equipped = new();
         private readonly int _maxSlots;
+        private int _eple;
 
         public int MaxSlots => _maxSlots;
+        public int Eple => _eple;
 
         public LocalInventoryService(int maxSlots = 50)
         {
             _maxSlots = maxSlots;
         }
 
-        public bool AddItem(ItemData item, int amount = 1)
+        public bool AddItem(ItemInstance item)
         {
-            if (item.stackable)
+            // 스택 가능 아이템은 기존 슬롯에 합산
+            if (item.Data.stackable)
             {
-                var existing = _slots.FirstOrDefault(s => s.Item == item);
+                var existing = _items.FirstOrDefault(i => i.Data == item.Data);
                 if (existing != null)
                 {
-                    existing.Amount += amount;
+                    existing.Amount += item.Amount;
                     return true;
                 }
             }
-            if (_slots.Count >= _maxSlots) return false;
-            _slots.Add(new InventorySlot { Item = item, Amount = amount });
+
+            if (_items.Count >= _maxSlots) return false;
+            _items.Add(item);
             return true;
         }
 
-        public bool RemoveItem(ItemData item, int amount = 1)
+        public bool RemoveItem(ItemInstance item, int amount = 1)
         {
-            var slot = _slots.FirstOrDefault(s => s.Item == item);
-            if (slot == null || slot.Amount < amount) return false;
-            slot.Amount -= amount;
-            if (slot.Amount <= 0) _slots.Remove(slot);
-            return true;
+            if (item.Data.stackable)
+            {
+                var existing = _items.FirstOrDefault(i => i.Data == item.Data);
+                if (existing == null || existing.Amount < amount) return false;
+                existing.Amount -= amount;
+                if (existing.Amount <= 0) _items.Remove(existing);
+                return true;
+            }
+            else
+            {
+                // 비스택 아이템은 UniqueId로 찾아서 제거
+                var target = _items.FirstOrDefault(i => i.UniqueId == item.UniqueId);
+                if (target == null) return false;
+                _items.Remove(target);
+                return true;
+            }
         }
 
-        public int GetItemCount(ItemData item)
+        public int GetItemCount(ItemData data)
         {
-            var slot = _slots.FirstOrDefault(s => s.Item == item);
-            return slot?.Amount ?? 0;
+            return _items.Where(i => i.Data == data).Sum(i => i.Amount);
         }
 
-        public List<InventorySlot> GetAllItems() => new(_slots);
-        public bool HasSpace() => _slots.Count < _maxSlots;
+        public List<ItemInstance> GetAllItems() => new(_items);
+        public bool HasSpace() => _items.Count < _maxSlots;
 
-        public ItemData GetEquipped(EquipSlot slot)
+        public ItemInstance GetEquipped(EquipSlot slot)
         {
             return _equipped.TryGetValue(slot, out var item) ? item : null;
         }
 
-        public bool Equip(ItemData item)
+        public bool Equip(ItemInstance item)
         {
-            if (item.itemType != ItemType.Equipment) return false;
-            if (item.equipSlot == EquipSlot.None) return false;
-            if (_equipped.TryGetValue(item.equipSlot, out var current))
+            if (item.Data.itemType != ItemType.Equipment) return false;
+            if (item.Data.equipSlot == EquipSlot.None) return false;
+
+            // 기존 장비 해제 → 가방으로
+            if (_equipped.TryGetValue(item.Data.equipSlot, out var current))
                 AddItem(current);
+
+            // 가방에서 제거 → 장착
             RemoveItem(item);
-            _equipped[item.equipSlot] = item;
+            _equipped[item.Data.equipSlot] = item;
             return true;
         }
 
-        public ItemData Unequip(EquipSlot slot)
+        public ItemInstance Unequip(EquipSlot slot)
         {
             if (!_equipped.TryGetValue(slot, out var item)) return null;
             if (!HasSpace()) return null;
@@ -77,10 +95,23 @@ namespace AcelRPG.Services
             return item;
         }
 
-        public bool UseItem(ItemData item)
+        public bool UseItem(ItemInstance item)
         {
-            if (item.itemType != ItemType.Consumable) return false;
+            if (item.Data.itemType != ItemType.Consumable) return false;
             return RemoveItem(item);
+        }
+
+        // Currency
+        public void AddEple(int amount)
+        {
+            _eple += amount;
+        }
+
+        public bool SpendEple(int amount)
+        {
+            if (_eple < amount) return false;
+            _eple -= amount;
+            return true;
         }
     }
 }

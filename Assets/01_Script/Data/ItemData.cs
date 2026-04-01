@@ -56,6 +56,16 @@ namespace AcelRPG.Data
         public int bonusHp;
         public int bonusMp;
 
+        [Header("Equipment Random Bonus Range (드롭 시 랜덤 결정)")]
+        public int bonusAtkMin;
+        public int bonusAtkMax;
+        public int bonusDefMin;
+        public int bonusDefMax;
+        public int bonusHpMin;
+        public int bonusHpMax;
+        public int bonusMpMin;
+        public int bonusMpMax;
+
         [Header("Consumable Effect")]
         public int healHp;
         public int healMp;
