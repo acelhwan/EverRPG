@@ -18,6 +18,8 @@ namespace AcelRPG.Core
 
         private CharacterStats _playerStats;
         private SkillSlotManager _skillSlots;
+        private LevelSystem _levelSystem;
+        public LevelSystem LevelSystem => _levelSystem;
 
         private void Awake()
         {
@@ -52,6 +54,13 @@ namespace AcelRPG.Core
             damageReceiver.Initialize(_playerStats);
 
             _playerCombat.Initialize(_playerStats, _skillSlots);
+
+            // 레벨 시스템 초기화
+            _levelSystem = new LevelSystem(_playerStats);
+            _levelSystem.OnLevelUp += (newLevel) =>
+            {
+                Debug.Log($"레벨 업! Lv.{newLevel}");
+            };
         }
 
         public CharacterStats PlayerStats => _playerStats;

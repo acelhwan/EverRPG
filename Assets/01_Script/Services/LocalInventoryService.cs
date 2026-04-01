@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using AcelRPG.Data;
+using AcelRPG.Save;
 
 namespace AcelRPG.Services
 {
@@ -112,6 +113,72 @@ namespace AcelRPG.Services
             if (_eple < amount) return false;
             _eple -= amount;
             return true;
+        }
+
+        /// <summary> SaveData에서 인벤토리를 복원한다. 게임 로드 시 호출. </summary>
+        public void LoadFromSave(System.Collections.Generic.List<Save.SavedItem> savedItems,
+            System.Collections.Generic.List<Save.SavedEquipment> savedEquipment,
+            int savedEple,
+            System.Func<string, ItemData> itemLookup)
+        {
+            _items.Clear();
+            _equipped.Clear();
+            _eple = savedEple;
+
+            if (savedItems != null)
+            {
+                foreach (var saved in savedItems)
+                {
+                    var itemData = itemLookup(saved.itemId);
+                    if (itemData == null) continue;
+
+                    if (itemData.itemType == ItemType.Equipment)
+                        _items.Add(ItemInstance.CreateEquipment(itemData));
+                    else
+                        _items.Add(ItemInstance.CreateSimple(itemData, saved.amount));
+                }
+            }
+
+            if (savedEquipment != null)
+            {
+                foreach (var saved in savedEquipment)
+                {
+                    var itemData = itemLookup(saved.itemId);
+                    if (itemData == null) continue;
+
+                    if (System.Enum.TryParse<EquipSlot>(saved.slotName, out var slot))
+                    {
+                        _equipped[slot] = ItemInstance.CreateEquipment(itemData);
+                    }
+                }
+            }
+        }
+
+        /// <summary> 현재 인벤토리 상태를 SaveData 형식으로 내보낸다. </summary>
+        public (System.Collections.Generic.List<Save.SavedItem> items,
+                System.Collections.Generic.List<Save.SavedEquipment> equipment) ExportToSave()
+        {
+            var savedItems = new System.Collections.Generic.List<Save.SavedItem>();
+            foreach (var item in _items)
+            {
+                savedItems.Add(new Save.SavedItem
+                {
+                    itemId = item.Data.itemId,
+                    amount = item.Amount
+                });
+            }
+
+            var savedEquipment = new System.Collections.Generic.List<Save.SavedEquipment>();
+            foreach (var kvp in _equipped)
+            {
+                savedEquipment.Add(new Save.SavedEquipment
+                {
+                    slotName = kvp.Key.ToString(),
+                    itemId = kvp.Value.Data.itemId
+                });
+            }
+
+            return (savedItems, savedEquipment);
         }
     }
 }

@@ -9,8 +9,6 @@ namespace AcelRPG.Services
         public int Eple;
         /// <summary> 획득 경험치 </summary>
         public int Exp;
-        /// <summary> 획득 골드 (미사용, 에플로 대체) </summary>
-        public int Gold;
         /// <summary> 드롭된 아이템 인스턴스 목록 </summary>
         public System.Collections.Generic.List<Data.ItemInstance> Items;
     }

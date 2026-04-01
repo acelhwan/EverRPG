@@ -39,8 +39,6 @@ namespace AcelRPG.Data
         [Header("Rewards")]
         public DropTable dropTable;
         public int expReward;
-        public int minGold;
-        public int maxGold;
 
         [Header("Spawn")]
         public float respawnTime = 30f;

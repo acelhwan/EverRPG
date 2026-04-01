@@ -18,17 +18,22 @@ namespace AcelRPG.UI.HUD
         private void OnEnable()
         {
             var root = _document.rootVisualElement;
+            if (root == null) return;
 
+            // 조이스틱 초기화
             var joystickArea = root.Q("joystick-area");
             var joystickBg = root.Q("joystick-bg");
             var joystickHandle = root.Q("joystick-handle");
-            _joystick = new VirtualJoystick(joystickArea, joystickBg, joystickHandle);
+            if (joystickArea != null && joystickBg != null && joystickHandle != null)
+                _joystick = new VirtualJoystick(joystickArea, joystickBg, joystickHandle);
 
+            // 액션 버튼 초기화
             _actionButtons = new ActionButtons(root);
             _actionButtons.OnAttack += () => _playerCombat?.BasicAttack();
             _actionButtons.OnJump += () => _playerController?.RequestJump();
             _actionButtons.OnSkillUsed += (idx) => _playerCombat?.UseSkill(idx);
 
+            // 상태바 초기화
             _statusBar = new PlayerStatusBar(root);
         }
 

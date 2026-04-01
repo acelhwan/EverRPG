@@ -22,8 +22,6 @@ namespace AcelRPG.Tests.Services
 
             _monster = ScriptableObject.CreateInstance<MonsterData>();
             _monster.expReward = 50;
-            _monster.minGold = 10;
-            _monster.maxGold = 20;
             _monster.dropTable = null;
         }
 
@@ -32,8 +30,8 @@ namespace AcelRPG.Tests.Services
         {
             var result = _rewardService.ProcessMonsterKill(_monster);
             Assert.AreEqual(50, result.Exp);
-            Assert.GreaterOrEqual(result.Eple, 10);
-            Assert.LessOrEqual(result.Eple, 20);
+            // 드롭 테이블이 없으므로 에플은 0
+            Assert.AreEqual(0, result.Eple);
         }
 
         [Test]

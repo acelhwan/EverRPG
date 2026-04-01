@@ -40,7 +40,7 @@ namespace AcelRPG.Data
     public class QuestReward
     {
         public int exp;
-        public int gold;
+        public int eple;
         public ItemData[] items;
     }
 

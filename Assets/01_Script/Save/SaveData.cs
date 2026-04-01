@@ -11,7 +11,6 @@ namespace AcelRPG.Save
         public string characterName;
         public int level;
         public int exp;
-        public int gold;
         /// <summary> 보유 에플 (화폐) </summary>
         public int eple;
         public int currentHp;

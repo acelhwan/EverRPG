@@ -2,6 +2,7 @@ using UnityEngine;
 using AcelRPG.Core;
 using AcelRPG.Data;
 using AcelRPG.Services;
+using AcelRPG.Quest;
 
 namespace AcelRPG.Inventory
 {
@@ -40,6 +41,11 @@ namespace AcelRPG.Inventory
             var instance = ItemInstance.CreateSimple(_item, _amount);
             if (inventory.AddItem(instance))
             {
+                // 퀘스트 수집 목표 보고
+                var questTracker = FindObjectOfType<QuestObjectiveTracker>();
+                if (questTracker != null)
+                    questTracker.OnItemCollected(_item.itemId);
+
                 Destroy(gameObject);
             }
         }

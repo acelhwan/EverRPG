@@ -12,13 +12,21 @@ namespace AcelRPG.UI.HUD
 
         public ActionButtons(VisualElement root)
         {
-            root.Q<Button>("btn-attack").clicked += () => OnAttack?.Invoke();
-            root.Q<Button>("btn-jump").clicked += () => OnJump?.Invoke();
-            root.Q<Button>("btn-skill-0").clicked += () => OnSkillUsed?.Invoke(0);
-            root.Q<Button>("btn-skill-1").clicked += () => OnSkillUsed?.Invoke(1);
-            root.Q<Button>("btn-skill-2").clicked += () => OnSkillUsed?.Invoke(2);
-            root.Q<Button>("btn-skill-3").clicked += () => OnSkillUsed?.Invoke(3);
-            root.Q<Button>("btn-potion").clicked += () => OnPotionUsed?.Invoke();
+            var btnAttack = root.Q<Button>("btn-attack");
+            var btnJump = root.Q<Button>("btn-jump");
+            var btnSkill0 = root.Q<Button>("btn-skill-0");
+            var btnSkill1 = root.Q<Button>("btn-skill-1");
+            var btnSkill2 = root.Q<Button>("btn-skill-2");
+            var btnSkill3 = root.Q<Button>("btn-skill-3");
+            var btnPotion = root.Q<Button>("btn-potion");
+
+            if (btnAttack != null) btnAttack.clicked += () => OnAttack?.Invoke();
+            if (btnJump != null) btnJump.clicked += () => OnJump?.Invoke();
+            if (btnSkill0 != null) btnSkill0.clicked += () => OnSkillUsed?.Invoke(0);
+            if (btnSkill1 != null) btnSkill1.clicked += () => OnSkillUsed?.Invoke(1);
+            if (btnSkill2 != null) btnSkill2.clicked += () => OnSkillUsed?.Invoke(2);
+            if (btnSkill3 != null) btnSkill3.clicked += () => OnSkillUsed?.Invoke(3);
+            if (btnPotion != null) btnPotion.clicked += () => OnPotionUsed?.Invoke();
         }
     }
 }

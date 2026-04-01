@@ -3,6 +3,7 @@ using AcelRPG.Core;
 using AcelRPG.Data;
 using AcelRPG.Services;
 using AcelRPG.Inventory;
+using AcelRPG.Quest;
 
 namespace AcelRPG.Monster
 {
@@ -13,6 +14,7 @@ namespace AcelRPG.Monster
         // 동시 존재 최대 수
         [SerializeField] private int _maxCount = 3;
         [SerializeField] private Transform _player;
+        [SerializeField] private QuestObjectiveTracker _questTracker;
 
         private int _aliveCount;
         private float _respawnTimer;
@@ -70,6 +72,15 @@ namespace AcelRPG.Monster
                     SpawnDropItem(monster.transform.position, item);
                 }
             }
+
+            // 퀘스트 킬 목표 보고
+            if (_questTracker != null)
+                _questTracker.OnMonsterKilled(monster);
+
+            // EXP 지급 — GameManager의 LevelSystem에 전달
+            var gameManager = FindObjectOfType<GameManager>();
+            if (gameManager != null && gameManager.LevelSystem != null)
+                gameManager.LevelSystem.AddExp(result.Exp);
 
             Destroy(monster.gameObject, 3f);
         }

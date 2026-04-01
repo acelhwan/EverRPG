@@ -25,7 +25,6 @@ namespace AcelRPG.Services
             {
                 Eple = eple,
                 Exp = monster.expReward,
-                Gold = 0,
                 Items = dropResult?.Items ?? new System.Collections.Generic.List<ItemInstance>()
             };
         }
@@ -46,14 +45,13 @@ namespace AcelRPG.Services
                 }
             }
 
-            if (reward.gold > 0)
-                inventory.AddEple(reward.gold);
+            if (reward.eple > 0)
+                inventory.AddEple(reward.eple);
 
             return new RewardResult
             {
-                Eple = reward.gold,
+                Eple = reward.eple,
                 Exp = reward.exp,
-                Gold = 0,
                 Items = items
             };
         }

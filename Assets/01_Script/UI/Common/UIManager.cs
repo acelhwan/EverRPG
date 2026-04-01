@@ -5,6 +5,7 @@ using AcelRPG.UI.Character;
 using AcelRPG.UI.Skill;
 using AcelRPG.UI.Map;
 using AcelRPG.UI.Settings;
+using AcelRPG.Core;
 
 namespace AcelRPG.UI.Common
 {
@@ -18,16 +19,24 @@ namespace AcelRPG.UI.Common
         [SerializeField] private SkillManageUIController _skillUI;
         [SerializeField] private MapUIController _mapUI;
         [SerializeField] private SettingsUIController _settingsUI;
+        [SerializeField] private GameManager _gameManager;
 
         private bool _isAnyPanelOpen;
 
         public bool IsAnyPanelOpen => _isAnyPanelOpen;
 
-        /// <summary> 캐릭터 창 토글. </summary>
+        /// <summary> 캐릭터 창 토글. GameManager에서 스탯 정보를 가져와 표시. </summary>
         public void ToggleCharacter()
         {
             if (_isAnyPanelOpen) { CloseAll(); return; }
-            // CharacterWindowController.Show는 파라미터가 필요하므로 외부에서 호출
+            if (_gameManager != null && _characterUI != null)
+            {
+                var stats = _gameManager.PlayerStats;
+                var levelSystem = _gameManager.LevelSystem;
+                _characterUI.Show(stats, "캐릭터", "직업",
+                    levelSystem?.CurrentExp ?? 0,
+                    levelSystem?.RequiredExp ?? 100);
+            }
             _isAnyPanelOpen = true;
         }
 

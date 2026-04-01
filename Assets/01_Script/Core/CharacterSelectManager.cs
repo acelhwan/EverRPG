@@ -18,25 +18,30 @@ namespace AcelRPG.Core
 
         private ISaveService _saveService;
 
+        private ISaveService SaveService
+        {
+            get
+            {
+                if (_saveService == null)
+                    _saveService = ServiceLocator.Get<ISaveService>();
+                return _saveService;
+            }
+        }
+
         public ClassData[] AvailableClasses => _availableClasses;
 
         public System.Action<SaveData> OnCharacterReady;
 
-        private void Awake()
-        {
-            _saveService = ServiceLocator.Get<ISaveService>();
-        }
-
         /// <summary> 기존 캐릭터가 있는지 확인. </summary>
         public bool HasExistingCharacter()
         {
-            return _saveService.HasSave();
+            return SaveService.HasSave();
         }
 
         /// <summary> 기존 캐릭터 데이터를 불러온다. </summary>
         public SaveData LoadCharacter()
         {
-            return _saveService.Load();
+            return SaveService.Load();
         }
 
         /// <summary> 새 캐릭터 생성. 직업 선택 + 이름 입력 후 호출. </summary>
@@ -64,7 +69,7 @@ namespace AcelRPG.Core
                 equippedSkillIds = new string[0]
             };
 
-            _saveService.Save(saveData);
+            SaveService.Save(saveData);
             OnCharacterReady?.Invoke(saveData);
             return saveData;
         }
