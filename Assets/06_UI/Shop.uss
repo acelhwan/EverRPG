@@ -1,0 +1,82 @@
+/* 상점 탭 영역: 구매/판매 버튼을 가로로 배치 */
+.shop-tabs { flex-direction: row; margin-bottom: 10px; }
+
+/* 상점 본문: 목록과 상세 패널을 가로로 배치, 남은 공간 채움 */
+.shop-body { flex-direction: row; flex-grow: 1; }
+
+/* 아이템 목록 스크롤뷰: 반투명 어두운 배경, 좌측 55% 너비 */
+.shop-list {
+    width: 55%;
+    background-color: rgba(20, 20, 40, 0.8);
+    border-radius: 5px;
+    padding: 8px;
+    margin-right: 8px;
+}
+
+/* 개별 아이템 항목: 아이콘 + 이름/가격 가로 배치 */
+.shop-item {
+    flex-direction: row;
+    align-items: center;
+    background-color: rgba(40, 40, 60, 0.8);
+    border-radius: 4px;
+    padding: 8px;
+    margin-bottom: 4px;
+}
+
+/* 아이템 항목 호버 효과: 약간 밝게 */
+.shop-item:hover { background-color: rgba(60, 60, 80, 0.8); }
+
+/* 아이템 아이콘 영역: 정사각형, 어두운 배경 */
+.shop-item-icon {
+    width: 36px; height: 36px;
+    background-color: #333;
+    border-radius: 4px;
+    margin-right: 8px;
+}
+
+/* 아이템 정보 영역: 이름 + 가격, 남은 공간 채움 */
+.shop-item-info { flex-grow: 1; }
+
+/* 아이템 이름 레이블 */
+.shop-item-name { font-size: 11px; color: white; }
+
+/* 아이템 가격 레이블: 녹색으로 에플 강조 */
+.shop-item-price { font-size: 10px; color: #2ecc71; margin-top: 2px; }
+
+/* 상세 정보 패널: 우측 45% 너비 */
+.shop-detail {
+    width: 45%;
+    background-color: rgba(20, 20, 40, 0.8);
+    border-radius: 5px;
+    padding: 12px;
+}
+
+/* 상세 패널 — 아이템 이름: 굵고 크게 */
+.detail-name { font-size: 14px; color: white; -unity-font-style: bold; margin-bottom: 6px; }
+
+/* 상세 패널 — 설명: 회색, 줄바꿈 허용 */
+.detail-desc { font-size: 10px; color: #aaa; margin-bottom: 8px; white-space: normal; }
+
+/* 상세 패널 — 가격: 녹색 강조 */
+.detail-price { font-size: 12px; color: #2ecc71; margin-bottom: 4px; }
+
+/* 상세 패널 — 스탯 수치: 파란색 강조 */
+.detail-stats { font-size: 10px; color: #3498db; margin-bottom: 12px; }
+
+/* 구매/판매 확인 버튼: 녹색 배경, 흰 텍스트 */
+.confirm-btn {
+    height: 35px;
+    background-color: #2ecc71;
+    border-width: 0;
+    border-radius: 5px;
+    color: white;
+    font-size: 12px;
+}
+
+/* 에플 보유량 표시: 우측 정렬, 녹색 */
+.eple-display {
+    font-size: 12px;
+    color: #2ecc71;
+    margin-top: 8px;
+    -unity-text-align: middle-right;
+}

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 상점 UI 레이아웃: 구매/판매 탭, 아이템 목록, 상세 패널, 에플 표시 -->
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <!-- 상점 루트 패널 -->
+    <ui:VisualElement name="shop-root" class="panel-root">
+        <!-- 상점 타이틀 -->
+        <ui:Label class="panel-title" text="상점"/>
+        <!-- 구매/판매 탭 전환 버튼 -->
+        <ui:VisualElement class="shop-tabs">
+            <ui:Button name="tab-buy" class="tab active" text="구매"/>
+            <ui:Button name="tab-sell" class="tab" text="판매"/>
+        </ui:VisualElement>
+        <!-- 상점 본문: 좌측 목록 + 우측 상세 패널 -->
+        <ui:VisualElement class="shop-body">
+            <!-- 아이템 목록 스크롤뷰 (코드에서 동적으로 항목 추가) -->
+            <ui:ScrollView name="shop-list" class="shop-list"/>
+            <!-- 선택된 아이템 상세 정보 패널 -->
+            <ui:VisualElement name="shop-detail" class="shop-detail">
+                <!-- 아이템 이름 -->
+                <ui:Label name="detail-name" class="detail-name" text=""/>
+                <!-- 아이템 설명 -->
+                <ui:Label name="detail-desc" class="detail-desc" text=""/>
+                <!-- 가격 또는 판매가 -->
+                <ui:Label name="detail-price" class="detail-price" text=""/>
+                <!-- 장비/소비 스탯 정보 -->
+                <ui:Label name="detail-stats" class="detail-stats" text=""/>
+                <!-- 구매 또는 판매 확인 버튼 -->
+                <ui:Button name="btn-confirm" class="confirm-btn" text="구매"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <!-- 플레이어 에플(화폐) 보유량 표시 -->
+        <ui:Label name="eple-display" class="eple-display" text="에플: 0"/>
+        <!-- 상점 닫기 버튼 -->
+        <ui:Button name="btn-close" class="close-btn" text="X"/>
+    </ui:VisualElement>
+</ui:UXML>
