@@ -23,6 +23,10 @@ namespace EverRPG.Monster
         private float _attackTimer;
         private float _patrolTimer;
         private Vector3 _patrolTarget;
+        /// <summary> 전투 실행 컴포넌트 (보스 포함 공용). 없으면 직접 공격 처리. </summary>
+        private MonsterCombat _combat;
+        /// <summary> 보스 페이즈 컨트롤러. 보스 등급일 때만 유효. </summary>
+        private BossPhaseController _bossPhase;
 
         public MonsterData Data => _data;
         public MonsterStateMachine FSM => _fsm;
@@ -34,6 +38,9 @@ namespace EverRPG.Monster
         {
             _agent = GetComponent<NavMeshAgent>();
             _damageReceiver = GetComponent<DamageReceiver>();
+            // 선택적 컴포넌트 — 보스 전용이므로 없어도 정상 동작
+            _combat = GetComponent<MonsterCombat>();
+            _bossPhase = GetComponent<BossPhaseController>();
         }
 
         /// <summary> 몬스터 초기화. MonsterData로 스탯/AI 설정, 플레이어 참조 연결. MonsterSpawner에서 호출. </summary>
@@ -56,6 +63,14 @@ namespace EverRPG.Monster
             _agent.speed = data.moveSpeed;
 
             _fsm = new MonsterStateMachine();
+
+            // MonsterCombat 초기화 — 플레이어 참조 전달
+            if (_combat != null)
+                _combat.Initialize(player);
+
+            // 보스 등급이면 BossPhaseController도 초기화
+            if (data.grade == MonsterGrade.Boss && _bossPhase != null)
+                _bossPhase.Initialize(data);
         }
 
         private void Update()
@@ -123,8 +138,15 @@ namespace EverRPG.Monster
                 _fsm.TransitionTo(MonsterState.Chase);
                 return;
             }
+
             _attackTimer += Time.deltaTime;
-            if (_attackTimer >= _data.attackCooldown)
+
+            // 보스 페이즈가 있으면 현재 페이즈의 쿨다운 배율을 적용
+            float cooldown = _bossPhase != null
+                ? _bossPhase.GetCurrentAttackCooldown()
+                : _data.attackCooldown;
+
+            if (_attackTimer >= cooldown)
             {
                 _attackTimer = 0;
                 PerformAttack();
@@ -144,6 +166,14 @@ namespace EverRPG.Monster
 
         private void PerformAttack()
         {
+            // MonsterCombat이 있으면 위임 — 보스 패턴 포함 처리
+            if (_combat != null)
+            {
+                _combat.PerformAttack(_stats.Atk);
+                return;
+            }
+
+            // MonsterCombat 없음 (일반/엘리트 몬스터 폴백) — 직접 데미지 적용
             var playerReceiver = _player.GetComponent<DamageReceiver>();
             if (playerReceiver != null)
                 playerReceiver.ReceiveDamage(_stats.Atk);
