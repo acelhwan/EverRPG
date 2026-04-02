@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement name="tooltip-root" class="tooltip-root">
+        <ui:VisualElement class="tooltip-box">
+            <ui:Label name="tooltip-name" class="tooltip-name" text=""/>
+            <ui:Label name="tooltip-grade" class="tooltip-grade" text=""/>
+            <ui:Label name="tooltip-type" class="tooltip-type" text=""/>
+            <ui:VisualElement name="tooltip-divider" class="tooltip-divider"/>
+            <ui:Label name="tooltip-stats" class="tooltip-stats" text=""/>
+            <ui:Label name="tooltip-desc" class="tooltip-desc" text=""/>
+            <ui:VisualElement name="tooltip-divider2" class="tooltip-divider"/>
+            <ui:Label name="tooltip-price" class="tooltip-price" text=""/>
+            <ui:VisualElement class="tooltip-buttons">
+                <ui:Button name="btn-equip" class="tooltip-btn equip" text="장착"/>
+                <ui:Button name="btn-use" class="tooltip-btn use" text="사용"/>
+                <ui:Button name="btn-drop" class="tooltip-btn drop" text="버리기"/>
+                <ui:Button name="btn-close-tooltip" class="tooltip-btn close" text="닫기"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
